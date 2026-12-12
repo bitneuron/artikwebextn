@@ -58,6 +58,9 @@ import news_runs  # noqa: E402  (run history + results reader)
 import news_data  # noqa: E402  (deletes a config's run history/logs + exclusive-ticker articles)
 import nl_tickers  # noqa: E402  (plain-English statement → tickers, for agent config)
 import stock_recs  # noqa: E402  (Stock Analysis Agent output: latest recs, history, digest)
+import strategy_store  # noqa: E402  (Strategy page: imported sell plans, logged sales/cash, audit)
+import strategy_rules  # noqa: E402  (Strategy page: indicators, progress, deterministic sell/hold rules)
+import fairlead_store  # noqa: E402  (Fairlead Analysis page: saved Technical Intelligence readings)
 from agent_scheduler import get_scheduler, compute_next_run  # noqa: E402
 from fastapi import FastAPI, Query, UploadFile, File, Request, Form  # noqa: E402
 from fastapi.responses import FileResponse, JSONResponse, Response, HTMLResponse, RedirectResponse  # noqa: E402
@@ -278,7 +281,8 @@ async def _auth_gate(request: Request, call_next):
     # Role-based access: E*TRADE + Portfolio APIs are admin-only (server-side enforced,
     # not just hidden in the sidebar).
     _ADMIN_ONLY = ("/api/etrade", "/api/schwab", "/api/ibkr", "/api/portfolio",
-                   "/api/analyze_portfolio", "/api/finance", "/api/alerts")
+                   "/api/analyze_portfolio", "/api/finance", "/api/alerts", "/api/strategy",
+                   "/api/fairlead")
     if user.get("role") != "admin" and any(path.startswith(p) for p in _ADMIN_ONLY):
         return JSONResponse({"error": "admin only"}, status_code=403)
     if user["must_reset_password"] and path not in (
@@ -5816,6 +5820,580 @@ def api_news_signals(ticker: str):
         return {"available": False, "ticker": ticker.upper(),
                 "backend": news_signals.backend()}
     return {"available": True, "backend": news_signals.backend(), **ov}
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# Strategy page — imported sell plans tracked against logged sales and snapshots.
+# Admin-only (_ADMIN_ONLY "/api/strategy" + the ownership check below). Records and
+# recommends only: nothing here calls a broker order or transfer endpoint.
+# ══════════════════════════════════════════════════════════════════════════════
+_SPX_CACHE: dict = {"at": 0.0, "data": None}
+_SPX_TTL = 900
+_ST_PRICE_CACHE: dict = {}
+_ST_PRICE_TTL = 900
+_ST_SHARE_TOL = 0.01      # share-count rounding differences between statements and broker snapshots
+
+
+def _st_ctx(request: Request) -> tuple[int | None, bool, str]:
+    u = _user(request) or {}
+    is_admin = OPEN_MODE or u.get("role") == "admin"
+    return u.get("id"), is_admin, u.get("username") or ("dev" if OPEN_MODE else "unknown")
+
+
+def _st_plan(request: Request, plan_id: int):
+    uid, is_admin, _ = _st_ctx(request)
+    if not is_admin:                         # defense in depth — the auth gate already 403s
+        return None, JSONResponse({"error": "admin only"}, status_code=403)
+    plan = strategy_store.get_plan(plan_id, uid, is_admin)
+    if not plan:
+        return None, JSONResponse({"error": "plan not found"}, status_code=404)
+    return plan, None
+
+
+def _st_err(e: Exception, status: int = 400):
+    return JSONResponse({"error": str(e)}, status_code=status)
+
+
+async def _st_body(request: Request) -> dict:
+    try:
+        b = await request.json()
+    except Exception:  # noqa: BLE001
+        return {}
+    return b if isinstance(b, dict) else {}
+
+
+def _spx_daily() -> list:
+    """S&P 500 daily closes (oldest first), cached 15 min. [] when Yahoo is unavailable."""
+    now = time.time()
+    if _SPX_CACHE["data"] is not None and now - _SPX_CACHE["at"] < _SPX_TTL:
+        return _SPX_CACHE["data"]
+    out = []
+    try:
+        h = yf.Ticker("^GSPC").history(period="2y", interval="1d", auto_adjust=False)
+        for idx, row in h.iterrows():
+            c = row.get("Close")
+            if c is not None and c == c:
+                out.append((idx.date(), float(c)))
+    except Exception as e:  # noqa: BLE001
+        print(f"[strategy] S&P 500 history failed: {type(e).__name__}: {e}")
+    if out:
+        _SPX_CACHE.update(at=now, data=out)
+    return out
+
+
+def _st_market() -> dict:
+    daily = _spx_daily()
+    if not daily:
+        return {"available": False, "reason": "S&P 500 data unavailable (Yahoo)"}
+    return strategy_rules.market_snapshot(daily)
+
+
+def _st_account_key(label: str) -> tuple[str | None, str | None]:
+    """'Schwab ••1234' → ('schwab', '1234'); 'E*TRADE ••5678' → ('etrade', '5678')."""
+    low = (label or "").lower()
+    src = "schwab" if "schwab" in low else ("etrade" if ("e*trade" in low or "etrade" in low) else
+                                            ("ibkr" if "ibkr" in low else None))
+    m = re.search(r"(\d{4})\s*$", label or "")
+    return src, (m.group(1) if m else None)
+
+
+def _st_snapshots(accounts: list[str]) -> dict[str, list[dict]]:
+    """All stored broker snapshots per plan account, newest first, with holdings as
+    {symbol: {qty, price}} (summed across lots)."""
+    meta = portfolio_store.list_snapshots()
+    out: dict[str, list[dict]] = {a: [] for a in accounts}
+    for acct in accounts:
+        src, end = _st_account_key(acct)
+        if not end:
+            continue
+        for m in meta:
+            if str(m.get("account_ending") or "") != end or (src and m.get("source") != src):
+                continue
+            snap = portfolio_store.get(m["id"])
+            if not snap:
+                continue
+            hold: dict[str, dict] = {}
+            for h in snap.get("holdings") or []:
+                sym = str(h.get("ticker") or h.get("symbol") or "").upper()
+                if not sym:
+                    continue
+                e = hold.setdefault(sym, {"qty": 0.0, "price": None})
+                e["qty"] += float(h.get("qty") or 0)
+                if h.get("price") not in (None, ""):
+                    e["price"] = float(h["price"])
+            out[acct].append({"id": m["id"], "created_at": m.get("created_at"), "holdings": hold})
+    return out
+
+
+def _st_loss_sales(plan: dict) -> list[dict]:
+    uid = plan.get("user_id")
+    return strategy_store.loss_sales(uid, is_admin=uid is None)
+
+
+def _st_positions(symbols: set[str]) -> dict:
+    """Current shares per symbol per account: the newest snapshot of each broker account,
+    minus sales and plus buys logged in ANY plan after that snapshot was taken."""
+    latest: dict[tuple, dict] = {}
+    for m in portfolio_store.list_snapshots():
+        key = (m.get("source"), str(m.get("account_ending") or ""))
+        if key[1] and (key not in latest or (m.get("created_at") or "") > (latest[key].get("created_at") or "")):
+            latest[key] = m
+    out: dict[str, dict] = {sym: {"accounts": {}, "shares": 0.0} for sym in symbols}
+    asof: dict[str, str] = {}
+    snap_at: dict[str, str] = {}
+    for m in latest.values():
+        snap = portfolio_store.get(m["id"]) or {}
+        label = m.get("label") or f"{m.get('source')} ••{m.get('account_ending')}"
+        asof[label] = (m.get("created_at") or "")[:10]
+        snap_at[label] = m.get("created_at") or ""
+        for h in snap.get("holdings") or []:
+            sym = str(h.get("ticker") or h.get("symbol") or "").upper()
+            if sym in out:
+                out[sym]["accounts"][label] = out[sym]["accounts"].get(label, 0.0) + float(h.get("qty") or 0)
+    trades = []
+    for pl in strategy_store.list_plans(None, True):
+        trades += strategy_store.bundle(pl["id"])["sales"]
+    for t in trades:
+        sym, acct = t["symbol"], t["account"]
+        if t.get("deleted_at") or sym not in out or acct not in asof:
+            continue
+        if not strategy_rules.trade_after_snapshot(t.get("trade_date"), t.get("created_at"), snap_at[acct]):
+            continue                          # already reflected in the snapshot
+        sign = 1.0 if t.get("side") == "buy" else -1.0
+        out[sym]["accounts"][acct] = max(out[sym]["accounts"].get(acct, 0.0) + sign * float(t["shares"]), 0.0)
+    for v in out.values():
+        v["accounts"] = {a: round(q, 4) for a, q in v["accounts"].items() if q > 1e-6}
+        v["shares"] = round(sum(v["accounts"].values()), 4)
+    return {"positions": out, "snapshot_dates": asof}
+
+
+def _st_buy_view(plan: dict) -> dict:
+    """Buy plan: tranche items with budget progress, buys logged, wash-sale blocks from
+    loss sales in any plan, and current positions for the plan's symbols."""
+    b = strategy_store.bundle(plan["id"])
+    budget = float((plan.get("targets") or {}).get("buy_budget") or 0)
+    items = strategy_rules.buy_item_progress(b["items"], b["sales"], budget)
+    pos = _st_positions({i["symbol"] for i in items})
+    return {"plan": plan, "items": items, "buys": b["sales"], "keeps": [], "sales": b["sales"], "cash": b["cash"],
+            "progress": strategy_rules.buy_progress(plan, items),
+            "wash_blocks": strategy_rules.wash_blocks(_st_loss_sales(plan)),
+            "positions": pos["positions"], "snapshots": pos["snapshot_dates"],
+            "audit": strategy_store.audit_log(plan["id"], 50)}
+
+
+def _st_view(plan: dict) -> dict:
+    """Plan + items-with-progress + keeps-vs-latest-snapshot + wash watch + progress."""
+    if plan.get("kind") == "buy":
+        return _st_buy_view(plan)
+    b = strategy_store.bundle(plan["id"])
+    items = strategy_rules.item_progress(b["items"], b["sales"])
+    accounts = sorted({i["account"] for i in b["items"]} | {k["account"] for k in b["keeps"]}
+                      | set(((plan.get("targets") or {}).get("margin") or {}).keys()))
+    snaps = _st_snapshots(accounts)
+    latest = {a: (s[0] if s else None) for a, s in snaps.items()}
+    keeps = []
+    for k in b["keeps"]:
+        snap = latest.get(k["account"])
+        cur = (snap["holdings"].get(k["symbol"]) or {}) if snap else {}
+        unsold = sum(i["remaining_shares"] for i in items
+                     if i["account"] == k["account"] and i["symbol"] == k["symbol"])
+        qty = cur.get("qty") if snap else None
+        flag = None
+        if qty is not None:              # brokers round fractional shares differently → small tolerance
+            if qty + _ST_SHARE_TOL < k["keep_shares"]:
+                flag = "below keep — oversold?"
+            elif qty > k["keep_shares"] + unsold + _ST_SHARE_TOL:
+                flag = "more than planned"
+            elif qty > k["keep_shares"] + _ST_SHARE_TOL:
+                flag = "sale pending"
+        keeps.append({**k, "current_shares": qty, "price": cur.get("price"),
+                      "value": (qty * cur["price"]) if (qty is not None and cur.get("price")) else None,
+                      "snapshot_at": snap["created_at"] if snap else None, "flag": flag})
+    # wash-sale watch: compare loss sales against snapshots taken after them
+    allowed: dict[tuple[str, str], float] = {}
+    for k in b["keeps"]:
+        allowed[(k["account"], k["symbol"])] = allowed.get((k["account"], k["symbol"]), 0.0) + k["keep_shares"]
+    for i in items:
+        allowed[(i["account"], i["symbol"])] = allowed.get((i["account"], i["symbol"]), 0.0) + i["remaining_shares"]
+    after = [{"account": a, "created_at": s["created_at"],
+              "holdings": {sym: v["qty"] for sym, v in s["holdings"].items()}}
+             for a, lst in snaps.items() for s in lst]
+    wash = strategy_rules.wash_watch(b["sales"], after, allowed)
+    return {"plan": plan, "items": items, "keeps": keeps, "sales": b["sales"], "cash": b["cash"],
+            "progress": strategy_rules.progress(plan, b["items"], b["sales"], b["cash"]),
+            "wash_watch": wash,
+            "snapshots": {a: (latest[a]["created_at"] if latest[a] else None) for a in accounts},
+            "audit": strategy_store.audit_log(plan["id"], 50)}
+
+
+# ── Fairlead Analysis (admin-only via _ADMIN_ONLY "/api/fairlead" + the checks below) ──
+@app.get("/api/fairlead/runs")
+def api_fairlead_runs(request: Request):
+    uid, is_admin, _ = _st_ctx(request)
+    if not is_admin:
+        return JSONResponse({"error": "admin only"}, status_code=403)
+    return {"runs": fairlead_store.list_runs(uid, is_admin)}
+
+
+@app.get("/api/fairlead")
+def api_fairlead(request: Request, run_id: int | None = Query(None)):
+    uid, is_admin, _ = _st_ctx(request)
+    if not is_admin:
+        return JSONResponse({"error": "admin only"}, status_code=403)
+    run = fairlead_store.get_run(uid, is_admin, run_id)
+    if run is None:
+        return JSONResponse({"error": "no Fairlead run saved yet" if run_id is None else "run not found"},
+                            status_code=404)
+    return run
+
+
+@app.post("/api/fairlead/runs")
+async def api_fairlead_save(request: Request):
+    uid, is_admin, actor = _st_ctx(request)
+    if not is_admin:
+        return JSONResponse({"error": "admin only"}, status_code=403)
+    b = await _st_body(request)
+    try:
+        rid = fairlead_store.save_run(uid, b.get("as_of"), b.get("records"), actor, b.get("title"),
+                                      b.get("guide_text"), b.get("notes") if isinstance(b.get("notes"), dict) else None)
+    except fairlead_store.FairleadError as e:
+        return _st_err(e)
+    return {"ok": True, "id": rid}
+
+
+@app.get("/api/strategy/plans")
+def api_strategy_plans(request: Request):
+    uid, is_admin, _ = _st_ctx(request)
+    if not is_admin:
+        return JSONResponse({"error": "admin only"}, status_code=403)
+    return {"plans": strategy_store.list_plans(uid, is_admin)}
+
+
+@app.post("/api/strategy/plans/import")
+async def api_strategy_import(request: Request):
+    uid, is_admin, actor = _st_ctx(request)
+    if not is_admin:
+        return JSONResponse({"error": "admin only"}, status_code=403)
+    body = await _st_body(request)
+    raw = body.get("plan") if isinstance(body.get("plan"), dict) else body
+    try:
+        pid = strategy_store.import_plan(uid, raw, actor, replace=bool(body.get("replace")))
+    except strategy_store.StrategyError as e:
+        return _st_err(e)
+    return {"ok": True, "id": pid}
+
+
+@app.get("/api/strategy/plans/{plan_id}/reports")
+def api_strategy_reports(plan_id: int, request: Request, report_id: int | None = Query(None)):
+    """The plan's current analysis report (or one by id) plus the list of every report."""
+    plan, err = _st_plan(request, plan_id)
+    if err:
+        return err
+    return {"report": strategy_store.get_report(plan_id, report_id), "reports": strategy_store.list_reports(plan_id)}
+
+
+@app.post("/api/strategy/plans/{plan_id}/reports")
+async def api_strategy_report_save(plan_id: int, request: Request):
+    plan, err = _st_plan(request, plan_id)
+    if err:
+        return err
+    try:
+        rid = strategy_store.add_report(plan_id, await _st_body(request), _st_ctx(request)[2])
+    except strategy_store.StrategyError as e:
+        return _st_err(e)
+    return {"ok": True, "id": rid}
+
+
+@app.get("/api/strategy/plans/{plan_id}")
+def api_strategy_plan(plan_id: int, request: Request):
+    plan, err = _st_plan(request, plan_id)
+    if err:
+        return err
+    return _st_view(plan)
+
+
+@app.patch("/api/strategy/plans/{plan_id}")
+async def api_strategy_patch(plan_id: int, request: Request):
+    plan, err = _st_plan(request, plan_id)
+    if err:
+        return err
+    try:
+        strategy_store.patch_plan(plan_id, await _st_body(request), _st_ctx(request)[2])
+    except strategy_store.StrategyError as e:
+        return _st_err(e)
+    return {"ok": True}
+
+
+@app.patch("/api/strategy/plans/{plan_id}/items/{item_id}")
+async def api_strategy_item(plan_id: int, item_id: int, request: Request):
+    plan, err = _st_plan(request, plan_id)
+    if err:
+        return err
+    try:
+        strategy_store.set_item_status(plan_id, item_id, str((await _st_body(request)).get("status") or ""),
+                                       _st_ctx(request)[2])
+    except strategy_store.StrategyError as e:
+        return _st_err(e)
+    return {"ok": True}
+
+
+@app.post("/api/strategy/plans/{plan_id}/sales")
+async def api_strategy_add_sale(plan_id: int, request: Request):
+    plan, err = _st_plan(request, plan_id)
+    if err:
+        return err
+    try:
+        sale = strategy_store.add_sale(plan_id, await _st_body(request), _st_ctx(request)[2])
+    except strategy_store.StrategyError as e:
+        return _st_err(e)
+    return {"ok": True, "sale": sale}
+
+
+def _st_sale_plan(request: Request, sale_id: int):
+    pid = strategy_store.sale_plan_id(sale_id)
+    if pid is None:
+        return None, JSONResponse({"error": "sale not found"}, status_code=404)
+    return _st_plan(request, pid)
+
+
+@app.patch("/api/strategy/sales/{sale_id}")
+async def api_strategy_edit_sale(sale_id: int, request: Request):
+    plan, err = _st_sale_plan(request, sale_id)
+    if err:
+        return err
+    try:
+        strategy_store.update_sale(plan["id"], sale_id, await _st_body(request), _st_ctx(request)[2])
+    except strategy_store.StrategyError as e:
+        return _st_err(e)
+    return {"ok": True}
+
+
+@app.delete("/api/strategy/sales/{sale_id}")
+def api_strategy_delete_sale(sale_id: int, request: Request):
+    plan, err = _st_sale_plan(request, sale_id)
+    if err:
+        return err
+    try:
+        strategy_store.delete_sale(plan["id"], sale_id, _st_ctx(request)[2])
+    except strategy_store.StrategyError as e:
+        return _st_err(e)
+    return {"ok": True}
+
+
+@app.post("/api/strategy/plans/{plan_id}/cash")
+async def api_strategy_add_cash(plan_id: int, request: Request):
+    plan, err = _st_plan(request, plan_id)
+    if err:
+        return err
+    try:
+        cid = strategy_store.add_cash(plan_id, await _st_body(request), _st_ctx(request)[2])
+    except strategy_store.StrategyError as e:
+        return _st_err(e)
+    return {"ok": True, "id": cid}
+
+
+@app.delete("/api/strategy/plans/{plan_id}/cash/{cash_id}")
+def api_strategy_delete_cash(plan_id: int, cash_id: int, request: Request):
+    plan, err = _st_plan(request, plan_id)
+    if err:
+        return err
+    try:
+        strategy_store.delete_cash(plan_id, cash_id, _st_ctx(request)[2])
+    except strategy_store.StrategyError as e:
+        return _st_err(e)
+    return {"ok": True}
+
+
+def _st_recommendation(plan: dict) -> dict:
+    if plan.get("kind") == "buy":
+        b = strategy_store.bundle(plan["id"])
+        budget = float((plan.get("targets") or {}).get("buy_budget") or 0)
+        items = strategy_rules.buy_item_progress(b["items"], b["sales"], budget)
+        market = _st_market()
+        blocks = strategy_rules.wash_blocks(_st_loss_sales(plan))
+        rec = strategy_rules.buy_recommend(plan, items, market, blocks)
+        return {"recommendation": rec, "market": market, "triggers": plan.get("triggers") or {},
+                "fairlead_stance": plan.get("fairlead_stance"), "kind": "buy"}
+    b = strategy_store.bundle(plan["id"])
+    items = strategy_rules.item_progress(b["items"], b["sales"])
+    market = _st_market()
+    rec = strategy_rules.recommend(plan, items, b["cash"], market, sales=b["sales"])
+    return {"recommendation": rec, "market": market, "triggers": plan.get("triggers") or {},
+            "fairlead_stance": plan.get("fairlead_stance")}
+
+
+@app.get("/api/strategy/plans/{plan_id}/recommendation")
+def api_strategy_recommendation(plan_id: int, request: Request):
+    plan, err = _st_plan(request, plan_id)
+    if err:
+        return err
+    return _st_recommendation(plan)
+
+
+@app.post("/api/strategy/plans/{plan_id}/explain")
+def api_strategy_explain(plan_id: int, request: Request):
+    """Optional plain-English narrative of the rule result. It describes the decision;
+    it never changes it (the action returned is the deterministic one)."""
+    plan, err = _st_plan(request, plan_id)
+    if err:
+        return err
+    r = _st_recommendation(plan)
+    rec, mk = r["recommendation"], r["market"]
+    facts = {"action": rec["action"], "rule": rec["rule"], "reason": rec["reason"],
+             "next_trigger": rec.get("next_trigger"),
+             ("items_to_buy" if plan.get("kind") == "buy" else "items_to_sell"): len(rec["items"]),
+             "market": {k: mk.get(k) for k in ("as_of", "close", "ma50", "ma200", "rsi", "weekly_close")}
+             if mk.get("available") else "unavailable",
+             "triggers": r["triggers"], "fairlead_stance": r["fairlead_stance"]}
+    prompt = (f"Explain this portfolio {'buy' if plan.get('kind') == 'buy' else 'sell'}-plan recommendation "
+              "to the account owner in 3-4 plain sentences. "
+              "Use ONLY these facts; do not change the recommendation, add new advice, or invent numbers.\n\n"
+              + json.dumps(facts, default=str))
+    akey, okey = _anthropic_key(), _openai_key()
+    if not akey and not okey:
+        return {"ok": False, "error": "no AI provider configured", "recommendation": rec}
+    text, provider, e = _models.cascade(akey, okey,
+        claude_fn=lambda k: _summarize_anthropic(prompt, k),
+        gpt_fn=lambda k: _summarize_openai(prompt, k), task="summaries")
+    if not text:
+        return {"ok": False, "error": _err_detail(e) if e else "explanation failed", "recommendation": rec}
+    return {"ok": True, "explanation": text, "provider": provider, "ai_generated": True, "recommendation": rec}
+
+
+@app.get("/api/strategy/plans/{plan_id}/snapshot-diff")
+def api_strategy_snapshot_diff(plan_id: int, request: Request):
+    """Propose sales from broker snapshots: per account, the newest snapshot taken BEFORE
+    the plan was imported is the baseline (falls back to the plan's own numbers); the
+    newest snapshot AFTER it shows what's left. Proposals are never auto-applied."""
+    plan, err = _st_plan(request, plan_id)
+    if err:
+        return err
+    if plan.get("kind") == "buy":
+        return {"proposals": [], "notes": ["Snapshot sync proposes sales for sell plans only. Log buys with "
+                                           "'Log buy' — current positions above already read the newest snapshots."]}
+    b = strategy_store.bundle(plan_id)
+    items = strategy_rules.item_progress(b["items"], b["sales"])
+    accounts = sorted({i["account"] for i in items})
+    snaps = _st_snapshots(accounts)
+    cutoff = plan.get("created_at") or ""
+    keep_by = {}
+    for k in b["keeps"]:
+        keep_by[(k["account"], k["symbol"])] = keep_by.get((k["account"], k["symbol"]), 0.0) + k["keep_shares"]
+    proposals, notes = [], []
+    for acct in accounts:
+        lst = snaps.get(acct) or []
+        post = next((s for s in lst if (s["created_at"] or "") > cutoff), None)
+        pre = next((s for s in lst if (s["created_at"] or "") <= cutoff), None)
+        if not post:
+            notes.append(f"{acct}: no snapshot since the plan was imported — take a fresh snapshot on the "
+                         f"{'Schwab' if 'schwab' in acct.lower() else 'E*TRADE'} page.")
+            continue
+        by_sym: dict[str, list[dict]] = {}
+        for i in items:
+            if i["account"] == acct:
+                by_sym.setdefault(i["symbol"], []).append(i)
+        for sym, its in by_sym.items():
+            planned_total = sum(float(i["planned_shares"]) for i in its)
+            base = (pre["holdings"].get(sym) or {}).get("qty") if pre else None
+            if base is None:
+                base = planned_total + keep_by.get((acct, sym), 0.0)
+            cur = (post["holdings"].get(sym) or {}).get("qty", 0.0)
+            drop = max(base - cur, 0.0)
+            logged = sum(float(i["sold_shares"]) for i in its)
+            todo = min(drop, planned_total) - logged
+            if todo <= _ST_SHARE_TOL:
+                continue
+            price = (post["holdings"].get(sym) or {}).get("price")
+            if price is None and pre:
+                price = (pre["holdings"].get(sym) or {}).get("price")
+            for i in sorted(its, key=lambda x: strategy_rules.STEPS.index(x["step"])):
+                if todo <= 1e-6:
+                    break
+                take = min(todo, float(i["remaining_shares"]))
+                if take <= 1e-6:
+                    continue
+                proposals.append({"item_id": i["id"], "step": i["step"], "account": acct, "symbol": sym,
+                                  "shares": round(take, 6), "price_hint": price,
+                                  "snapshot_at": post["created_at"],
+                                  "baseline": "snapshot" if pre else "plan"})
+                todo -= take
+    return {"proposals": proposals, "notes": notes}
+
+
+_ST_SCORE_CACHE: dict = {}
+_ST_SCORE_TTL = 6 * 3600
+_ST_SCORE_BATCH = 25
+
+
+@app.get("/api/strategy/plans/{plan_id}/scores")
+def api_strategy_scores(plan_id: int, request: Request, symbols: str = Query("", description="comma-separated")):
+    """Engine BUY/HOLD/SELL rows for plan symbols, in small batches (Yahoo throttles),
+    cached 6 h. Only symbols that belong to the plan are scored; never calls a model."""
+    plan, err = _st_plan(request, plan_id)
+    if err:
+        return err
+    b = strategy_store.bundle(plan_id)
+    allowed = {i["symbol"] for i in b["items"]} | {k["symbol"] for k in b["keeps"]}
+    want = [s for s in dict.fromkeys(x.strip().upper() for x in symbols.split(",") if x.strip()) if s in allowed]
+    want = want[:_ST_SCORE_BATCH]
+    now = time.time()
+    todo = [s for s in want if not (s in _ST_SCORE_CACHE and now - _ST_SCORE_CACHE[s]["at"] < _ST_SCORE_TTL)]
+    if todo:
+        with ThreadPoolExecutor(max_workers=3) as ex:
+            for s, row in zip(todo, ex.map(lambda t: analyze_one(t, allow_llm=False), todo)):
+                if row and row.get("score") is not None:          # don't cache failures — retry next time
+                    _ST_SCORE_CACHE[s] = {"at": now, "row": row}
+    out = {}
+    for s in want:
+        hit = _ST_SCORE_CACHE.get(s)
+        out[s] = hit["row"] if hit else {"ticker": s, "error": "score unavailable right now"}
+    return {"scores": out}
+
+
+@app.get("/api/strategy/plans/{plan_id}/prices")
+def api_strategy_prices(plan_id: int, request: Request):
+    """Latest prices for the plan's symbols: Yahoo (cached 15 min) with the newest
+    snapshot price as the fallback. Read-only."""
+    plan, err = _st_plan(request, plan_id)
+    if err:
+        return err
+    b = strategy_store.bundle(plan_id)
+    syms = sorted({i["symbol"] for i in b["items"]} | {k["symbol"] for k in b["keeps"]})
+    now = time.time()
+    out: dict[str, dict] = {}
+    need = [s for s in syms if not (s in _ST_PRICE_CACHE and now - _ST_PRICE_CACHE[s]["at"] < _ST_PRICE_TTL)]
+    if need:
+        ymap = {s: s.replace(".", "-") for s in need}
+        try:
+            df = yf.download(list(ymap.values()), period="5d", interval="1d", progress=False,
+                             auto_adjust=False, threads=True, group_by="ticker")
+            for s, y in ymap.items():
+                try:
+                    col = df[y]["Close"] if len(ymap) > 1 else df["Close"]
+                    col = col.dropna()
+                    if len(col):
+                        _ST_PRICE_CACHE[s] = {"at": now, "price": float(col.iloc[-1]), "source": "yahoo",
+                                              "as_of": str(col.index[-1].date())}
+                except Exception:  # noqa: BLE001 — one bad ticker shouldn't sink the batch
+                    pass
+        except Exception as e:  # noqa: BLE001
+            print(f"[strategy] price download failed: {type(e).__name__}: {e}")
+    accts = {i["account"] for i in b["items"]} | {k["account"] for k in b["keeps"]}
+    if plan.get("kind") == "buy":
+        accts |= {m.get("label") for m in portfolio_store.list_snapshots() if m.get("label")}
+    snaps = _st_snapshots(sorted(accts))
+    snap_px: dict[str, tuple[float, str]] = {}
+    for lst in snaps.values():
+        if lst:
+            for sym, v in lst[0]["holdings"].items():
+                if v.get("price") and sym not in snap_px:
+                    snap_px[sym] = (v["price"], lst[0]["created_at"])
+    for s in syms:
+        if s in _ST_PRICE_CACHE:
+            out[s] = {k: _ST_PRICE_CACHE[s][k] for k in ("price", "source", "as_of")}
+        elif s in snap_px:
+            out[s] = {"price": snap_px[s][0], "source": "snapshot", "as_of": (snap_px[s][1] or "")[:10]}
+    return {"prices": out}
 
 
 @app.get("/")

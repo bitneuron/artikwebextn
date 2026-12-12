@@ -10,10 +10,9 @@ import models
 # ── policy ───────────────────────────────────────────────────────────────────
 
 def test_accuracy_policy_assignments():
-    # Claude leads where a structured extraction must be exactly right.
-    assert models.task_provider("extraction") == "anthropic"
-    assert models.task_provider("structured") == "anthropic"
-    # Astra leads synthesis, summaries and free-form questions.
+    # Astra leads every task (2026-10-31); Claude Opus 5.5 stays behind it as the fallback.
+    assert models.task_provider("extraction") == "openai"
+    assert models.task_provider("structured") == "openai"
     assert models.task_provider("reports") == "openai"
     assert models.task_provider("summaries") == "openai"
     assert models.task_provider("questions") == "openai"
@@ -34,7 +33,7 @@ def test_task_changes_order_but_never_drops_the_fallback():
     for task in ("extraction", "questions"):
         order = [lbl for lbl, _ in models.providers("A", "O", task)]
         assert len(order) == 2 and set(order) == {"claude", "gpt"}
-    assert [l for l, _ in models.providers("A", "O", "extraction")][0] == "claude"
+    assert [l for l, _ in models.providers("A", "O", "extraction")] == ["gpt", "claude"]
     assert [l for l, _ in models.providers("A", "O", "questions")][0] == "gpt"
 
 
@@ -44,16 +43,16 @@ def test_cascade_honours_the_task_over_the_primary():
                                    claude_fn=lambda k: called.append("claude") or "c",
                                    gpt_fn=lambda k: called.append("gpt") or "g",
                                    task="extraction")
-    assert (out, label) == ("c", "claude") and called == ["claude"]
+    assert (out, label) == ("g", "gpt") and called == ["gpt"]
 
 
 def test_env_override_does_not_silently_retarget_an_assigned_task(monkeypatch):
     # ARTIK_PRIMARY_MODEL is the blunt "send everything one way" switch; it must not
     # quietly undo an accuracy assignment.
-    monkeypatch.setenv("ARTIK_PRIMARY_MODEL", "astra")
+    monkeypatch.setenv("ARTIK_PRIMARY_MODEL", "claude")
     m = importlib.reload(models)
-    assert m.PRIMARY == "openai"
-    assert m.task_provider("extraction") == "anthropic"
+    assert m.PRIMARY == "anthropic"
+    assert m.task_provider("extraction") == "openai"
     monkeypatch.delenv("ARTIK_PRIMARY_MODEL")
     importlib.reload(models)
 

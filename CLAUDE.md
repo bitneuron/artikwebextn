@@ -74,6 +74,7 @@ Tests: `cd artikBroker && ../artikAPIs/venv/bin/python -m pytest tests -q`, plus
 | Run artikAgents frontend | `cd artikAgents && npm run dev` (`npm run build`, `npm run lint`) |
 | Run artikTools | `cd artikTools && npm run dev` (`npm run build`, `npm run lint`) |
 | Ship artikBroker to AWS | `./artikBroker/redeploy.sh` (run from superproject root — image-only swap, preserves secrets/roles) |
+| Agent Factory on AWS (on-demand) | `./artikAgentFactory/infra/ondemand.sh status\|up\|down` — parked by default (~$5/mo); `up` restores the DB from the newest snapshot (~$3/day while up), `down` snapshots and tears down. Never leave it up idle. |
 
 `artikBroker/run.sh` uses `../artikAPIs/venv` and auto-installs the `artik-engine` package
 (`pip install -e ../artikAgents/agents/stock_broker_agent`) if missing. There is one shared venv at
@@ -131,10 +132,11 @@ agents with `save_*` tools persist memory back into their KB across sessions.
 
 - **Model policy is per task, not one winner.** `tasks` in `models.json` maps a workload to the
   provider that leads it; the other stays the fallback, so this changes order, never availability.
-  Assignments: `extraction` (financial screenshots) and `structured` (search planning, alerts,
-  copilot commands, NL→tickers) lead with Claude, where a schema must come back exactly right;
-  `reports` (deep analysis), `summaries` (news, intelligence, AI estimate) and `questions`
-  (free-form financial questions) lead with Astra. Bulk routes lead with Astra too — the small
+  Assignments (2026-10-31): **every task leads with Astra** (`gpt-6-astra`) and Claude Opus 5.5
+  is the fallback — `extraction` (financial screenshots), `structured` (search planning, alerts,
+  copilot commands, NL→tickers), `reports` (deep analysis), `summaries` (news, intelligence, AI
+  estimate) and `questions` (free-form financial questions). Until 2026-10-31 `extraction` and
+  `structured` led with Claude. Bulk routes lead with Astra too — the small
   models (`fast_fallback`) sit behind it as cheap degradation, not as the default.
   `ARTIK_PRIMARY_MODEL` overrides `primary` but deliberately NOT `tasks` — it is the blunt
   "send everything one way" switch, and it must not silently undo an accuracy assignment.

@@ -909,6 +909,115 @@
   .cta-sm.primary { background:linear-gradient(135deg,var(--acc),var(--acc2)); border-color:transparent; }
   .card-explain { margin:4px 0 12px; padding:12px; background:var(--bg); border:1px solid var(--line); border-radius:10px; }
   .card-explain .formula { font-family:ui-monospace,Menlo,monospace; font-size:12px; color:var(--mut); }
+  /* Strategy page */
+  .st-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin-bottom:14px; }
+  .st-card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  .st-card h4 { margin:0 0 8px; font-size:12px; text-transform:uppercase; letter-spacing:.5px; color:var(--mut); }
+  .st-card .big { font-size:20px; font-weight:800; }
+  .st-bar { height:8px; background:var(--panel2); border-radius:99px; overflow:hidden; margin:6px 0 4px; }
+  .st-bar > i { display:block; height:100%; background:linear-gradient(90deg,var(--acc),var(--acc2)); }
+  .st-bar.ok > i { background:var(--buy); }
+  .st-row { display:flex; justify-content:space-between; gap:8px; font-size:12.5px; color:var(--mut); }
+  .st-rec { border-radius:12px; padding:14px 16px; margin-bottom:14px; border:1px solid var(--line); }
+  .st-rec.sell_now,.st-rec.sell_all,.st-rec.accelerate { background:rgba(239,68,68,.10); border-color:rgba(239,68,68,.35); }
+  .st-rec.sell_due,.st-rec.bring_forward,.st-rec.confirm_margin { background:rgba(234,179,8,.10); border-color:rgba(234,179,8,.35); }
+  .st-rec.hold,.st-rec.complete { background:rgba(34,197,94,.08); border-color:rgba(34,197,94,.3); }
+  .st-rec .act { font-size:18px; font-weight:800; margin-bottom:4px; }
+  .st-sec { margin:18px 0 8px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .st-sec h3 { margin:0; font-size:15px; }
+  .st-sec h3.st-fold { cursor:pointer; user-select:none; } .st-sec h3.st-fold::before { content:'▾'; display:inline-block; width:16px; color:var(--mut); }
+  .st-sec.st-closed h3.st-fold::before { content:'▸'; }
+  .rp-top > summary { cursor:pointer; list-style:none; color:var(--mut); font-weight:600; font-size:13px; margin:10px 0 6px; user-select:none; }
+  .rp-top > summary::-webkit-details-marker { display:none; }
+  .rp-top > summary .rp-chev { display:inline-block; transition:transform .15s; } .rp-top[open] > summary .rp-chev { transform:rotate(90deg); }
+  .st-tbl { overflow-x:auto; background:var(--panel); border:1px solid var(--line); border-radius:12px; }
+  .st-tbl table td, .st-tbl table th { padding:8px 10px; font-size:13px; white-space:nowrap; }
+  .st-pill { padding:2px 8px; border-radius:99px; font-size:11px; font-weight:700; background:var(--panel2); border:1px solid var(--line); }
+  .st-pill.done { color:var(--buy); border-color:rgba(34,197,94,.4); }
+  .st-pill.partial { color:var(--hold); border-color:rgba(234,179,8,.4); }
+  .st-pill.skipped, .st-pill.watch { color:var(--mut); }
+  /* ── analysis report ── */
+  .rp-wrap { margin-top:18px; }
+  .rp-head { display:flex; align-items:flex-start; gap:10px; flex-wrap:wrap; }
+  .rp-h1 { font-size:17px; font-weight:800; }
+  .rp-dim { color:var(--mut); font-size:12px; }
+  .rp-hist { background:var(--panel2); color:var(--txt); border:1px solid var(--line); border-radius:8px; padding:5px 8px; font-size:12px; }
+  .rp-kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin-top:12px; }
+  .rp-kpi { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 14px; border-top:3px solid var(--acc); }
+  .rp-kpi.good { border-top-color:var(--buy); } .rp-kpi.warn { border-top-color:var(--hold); } .rp-kpi.bad { border-top-color:var(--sell); }
+  .rp-kpi-l { font-size:11px; text-transform:uppercase; letter-spacing:.5px; color:var(--mut); font-weight:700; }
+  .rp-kpi-v { font-size:21px; font-weight:800; margin-top:4px; font-variant-numeric:tabular-nums; }
+  .rp-kpi-s { font-size:12px; color:var(--mut); margin-top:2px; }
+  .rp-summary { margin-top:12px; padding:12px 16px; border-radius:12px; background:linear-gradient(135deg,rgba(59,130,246,.12),rgba(99,102,241,.08));
+                border:1px solid rgba(59,130,246,.35); line-height:1.55; font-size:14px; }
+  .rp-tools { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:12px 0 4px; }
+  .rp-sec { background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--mut); border-radius:12px; margin-top:10px; overflow:hidden; }
+  .rp-sec.b-verified { border-left-color:var(--buy); } .rp-sec.b-engine { border-left-color:var(--acc); }
+  .rp-sec.b-conditional { border-left-color:var(--hold); } .rp-sec.b-assumption { border-left-color:#a855f7; }
+  .rp-sec.b-context { border-left-color:#64748b; } .rp-sec.b-mixed { border-left-color:#38bdf8; }
+  .rp-sec > summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:10px; padding:12px 14px; user-select:none; }
+  .rp-sec > summary::-webkit-details-marker { display:none; }
+  .rp-sec > summary:hover { background:var(--panel2); }
+  .rp-chev { display:inline-block; width:12px; color:var(--mut); font-size:18px; line-height:1; transition:transform .15s; }
+  .rp-sec[open] > summary .rp-chev { transform:rotate(90deg); }
+  .rp-ic { font-size:16px; } .rp-title { font-weight:700; font-size:14.5px; }
+  .rp-basis { font-size:11px; font-weight:700; padding:2px 9px; border-radius:99px; background:var(--panel2); border:1px solid var(--line); color:var(--mut); white-space:nowrap; }
+  .rp-sec.b-verified .rp-basis { color:var(--buy); border-color:rgba(34,197,94,.4); } .rp-sec.b-engine .rp-basis { color:#60a5fa; border-color:rgba(59,130,246,.45); }
+  .rp-sec.b-conditional .rp-basis { color:var(--hold); border-color:rgba(234,179,8,.45); } .rp-sec.b-assumption .rp-basis { color:#c084fc; border-color:rgba(168,85,247,.45); }
+  .rp-meta { white-space:nowrap; }
+  .rp-body { padding:2px 16px 16px; border-top:1px solid var(--line); }
+  .rp-p { margin:10px 0; line-height:1.6; font-size:13.5px; max-width:110ch; }
+  .rp-ul { margin:8px 0 8px 2px; padding-left:18px; line-height:1.6; font-size:13.5px; max-width:110ch; } .rp-ul li { margin:4px 0; }
+  .rp-tblbox { margin-top:14px; border:1px solid var(--line); border-radius:10px; overflow:hidden; background:var(--bg); }
+  .rp-tblbar { display:flex; align-items:center; gap:10px; padding:8px 12px; background:var(--panel2); border-bottom:1px solid var(--line); font-size:13px; flex-wrap:wrap; }
+  .rp-find { background:var(--panel); border:1px solid var(--line); color:var(--txt); border-radius:7px; padding:4px 9px; font-size:12px; width:180px; }
+  .rp-scroll { overflow:auto; } .rp-scroll.tall { max-height:560px; }
+  .rp-t { border-collapse:separate; border-spacing:0; width:100%; font-size:12.5px; }
+  .rp-t th { position:sticky; top:0; z-index:2; background:var(--panel2); color:var(--mut); font-size:11px; text-transform:uppercase; letter-spacing:.4px;
+             font-weight:700; text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  .rp-t td { padding:7px 10px; border-bottom:1px solid rgba(38,49,63,.6); white-space:nowrap; vertical-align:top; }
+  .rp-t tbody tr:nth-child(even) td { background:rgba(255,255,255,.018); }
+  .rp-t tbody tr:hover td { background:rgba(59,130,246,.08); }
+  .rp-t th:first-child, .rp-t td:first-child { position:sticky; left:0; z-index:1; background:var(--panel); font-weight:700; box-shadow:6px 0 6px -6px rgba(0,0,0,.6); }
+  .rp-t th:first-child { z-index:3; background:var(--panel2); }
+  .rp-t tfoot td { position:sticky; bottom:0; z-index:2; background:var(--panel2); font-weight:700; border-top:2px solid var(--line); }
+  .rp-t tfoot td:first-child { z-index:3; background:var(--panel2); }
+  .rp-t .num { text-align:right; font-variant-numeric:tabular-nums; }
+  /* Fairlead Analysis page */
+  .fl-chips { display:flex; gap:6px; flex-wrap:wrap; }
+  .fl-chip { background:var(--bg); border:1px solid var(--line); color:var(--txt); border-radius:999px; padding:5px 12px; font-size:12px; cursor:pointer; }
+  .fl-chip.active { border-color:var(--acc); color:var(--acc); background:rgba(59,130,246,.12); }
+  .fl-tbl td, .fl-tbl th { padding:8px 9px; font-size:13px; vertical-align:top; }
+  .fl-tbl tr.fl-row { cursor:pointer; } .fl-tbl tr.fl-row:hover { background:rgba(255,255,255,.03); }
+  .fl-tbl tfoot td { font-weight:700; border-top:2px solid var(--line); }
+  .fl-b { display:inline-block; padding:2px 8px; border-radius:6px; font-size:12px; font-weight:600; white-space:nowrap; }
+  .fl-bull { background:rgba(34,197,94,.15); color:#22c55e; } .fl-bear { background:rgba(239,68,68,.15); color:#ef4444; }
+  .fl-neu { background:rgba(148,163,184,.15); color:var(--mut); }
+  .fl-pos { background:rgba(34,197,94,.18); color:#22c55e; } .fl-hold { background:rgba(59,130,246,.16); color:#60a5fa; }
+  .fl-cau { background:rgba(245,158,11,.16); color:#f59e0b; } .fl-neg { background:rgba(239,68,68,.16); color:#ef4444; }
+  .fl-det { background:var(--bg); } .fl-det td { padding:14px 16px; }
+  .fl-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:10px 18px; font-size:13px; }
+  .fl-grid h4 { margin:0 0 4px; font-size:12px; color:var(--mut); text-transform:uppercase; letter-spacing:.5px; }
+  .fl-sum { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:12px 0; }
+  .fl-sum .panel-card { padding:12px 14px; margin:0; } .fl-sum .v { font-size:22px; font-weight:700; }
+  .fl-guide { white-space:pre-wrap; font-size:13px; line-height:1.55; max-height:520px; overflow:auto; }
+  @media (max-width:720px){ .fl-hide-sm { display:none; } }
+  .rp-tx td:first-child { color:var(--mut); font-weight:600; width:34%; } .rp-tx td.k-long { max-width:none; }
+  .rp-tx th:not(:first-child), .rp-tx td:not(:first-child) { text-align:center; }
+  .rp-t td.k-long { white-space:normal; min-width:180px; max-width:360px; color:#c9d4e0; font-size:12px; line-height:1.45; }
+  .rp-chip { display:inline-block; padding:2px 8px; border-radius:99px; font-size:11px; font-weight:800; white-space:nowrap; background:var(--panel2); color:var(--mut); border:1px solid var(--line); }
+  .rp-chip.buy { color:#4ade80; background:rgba(34,197,94,.12); border-color:rgba(34,197,94,.35); }
+  .rp-chip.hold { color:#facc15; background:rgba(234,179,8,.12); border-color:rgba(234,179,8,.35); }
+  .rp-chip.sell { color:#f87171; background:rgba(239,68,68,.12); border-color:rgba(239,68,68,.35); }
+  .rp-score { display:inline-block; min-width:42px; text-align:center; padding:2px 7px; border-radius:7px; font-weight:800; font-variant-numeric:tabular-nums; }
+  .rp-score.buy { color:#4ade80; background:rgba(34,197,94,.14); } .rp-score.hold { color:#facc15; background:rgba(234,179,8,.13); } .rp-score.sell { color:#f87171; background:rgba(239,68,68,.13); }
+  .rp-note { padding:8px 12px; font-size:12px; color:var(--mut); line-height:1.5; border-top:1px solid var(--line); background:var(--panel); }
+  .st-pill.warn { color:#fbbf24; border-color:rgba(245,158,11,.45); }
+  .st-lv { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; margin-top:8px; }
+  .st-lv div { background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:12.5px; }
+  .st-lv b { display:block; font-size:14px; }
+  .st-tbl td.st-act, .st-tbl th.st-act { position:sticky; right:0; background:var(--panel); box-shadow:-8px 0 8px -8px rgba(0,0,0,.6); }
+  .st-filters select { background:var(--bg); color:var(--txt); border:1px solid var(--line); border-radius:8px; padding:5px 8px; }
 </style>
 </head>
 <body>
@@ -936,6 +1045,9 @@
       <button class="nav-item" id="tab-sp500" onclick="showTab('sp500')"><span class="ic">🏛️</span><span>S&amp;P 500</span></button>
       <button class="nav-item" id="tab-dow" onclick="showTab('dow')"><span class="ic">🎩</span><span>Dow</span></button>
       <button class="nav-item" id="tab-trading" onclick="showTab('trading')"><span class="ic">🤖</span><span>Trading Desk</span></button>
+      <button class="nav-item hidden" id="tab-strategy" onclick="stratToggleTree()"><span class="ic">🎯</span><span>Strategy</span><span class="ic" id="strat-caret" style="margin-left:auto;font-size:10px">▸</span></button>
+      <div id="strat-tree" class="hidden"></div>
+      <button class="nav-item hidden" id="tab-fairlead" onclick="showTab('fairlead')"><span class="ic">📐</span><span>Fairlead Analysis</span></button>
       <div class="nav-sec">Personal Finance</div>
       <button class="nav-item" id="tab-finance" onclick="finToggleTree()"><span class="ic">📑</span><span>Financial Statements</span><span class="ic" id="fin-caret" style="margin-left:auto;font-size:10px">▸</span></button>
       <div id="fin-tree" class="hidden">
@@ -1227,6 +1339,26 @@
          (the Payment Apps / Assets views render their own inner #pay-modal; this one is used
          by the Tax/Card-Interest/Expenses edit forms). -->
     <div id="fin-modal-host"></div>
+  </section>
+
+  <!-- STRATEGY VIEW (imported sell plans: progress, market rules, sales log) -->
+  <section id="view-fairlead" class="hidden">
+    <div class="pf-bar">
+      <span class="up-label">📐 Fairlead Strategies Analysis</span>
+      <select id="fl-run" onchange="flLoad(this.value)"></select>
+      <span class="pf-meta" id="fl-meta"></span>
+    </div>
+    <div id="fl-out"><div class="spin">Loading…</div></div>
+  </section>
+  <section id="view-strategy" class="hidden">
+    <div class="pf-bar" style="flex-wrap:wrap;gap:8px">
+      <span class="up-label" id="strat-title">🎯 Strategy</span>
+      <span class="pf-meta" id="strat-asof"></span>
+      <span style="flex:1"></span>
+      <button class="ghost" onclick="stratRefresh()" title="Reload the plan, market data and prices">↻ Refresh</button>
+    </div>
+    <div id="strat-out" style="margin-top:12px"><div class="spin">Loading…</div></div>
+    <div id="strat-modal" class="modal hidden" onclick="if(event.target===this)stratCloseModal()"><div class="modal-card" id="strat-modal-card"></div></div>
   </section>
 
   <!-- HISTORY VIEW (past searches, stored in this browser) -->
@@ -3421,6 +3553,899 @@ const FIN_TITLES = {overview:'📈 Net Worth', assets:'💰 Assets', liabilities
   cashflow:'💵 Cash Flow', tax:'🧾 Tax & Income', ccinterest:'💳 Credit Card Interest', expenses:'📅 Monthly Expenses',
   apps:'🌐 Payment Apps', alerts:'🔔 Alerts'};
 window._finPage='overview'; window._finData={};
+// ══════════════════════════════════════════════════════════════════════════════
+// Strategy page — imported sell plans: progress, S&P 500 rules, sales/cash log.
+// Records and recommends only; trades are placed in the broker by the user.
+// ══════════════════════════════════════════════════════════════════════════════
+window._st = {plans:null, id:null, view:null, rec:null, prices:{}, scores:{}, diff:null, explain:null,
+              filt:{step:'', account:'', status:'open'}, sfilt:{step:'', account:'', symbol:''}, colq:{symbol:'', rating:'', status:''}};
+const ST_STEP = {WEEK1:'Week 1 — margin', T1:'Step 1', T2:'Step 2', T3:'Step 3'};
+const ST_ACTION = {sell_now:'🔴 Sell now', sell_all:'🔴 Sell everything left', accelerate:'🟠 Accelerate — sell the next two steps',
+  sell_due:'🟡 Sell — step due', bring_forward:'🟡 Bring the next step forward', confirm_margin:'🟡 Confirm margin is $0',
+  hold:'🟢 Hold', complete:'✅ Plan complete'};
+const ST_CASH = {withdrawal:'Withdrawal', margin_balance:'Margin balance (as shown by broker)', card_payment:'Card payment',
+  reserve_deposit:'Reserve deposit', tax_deposit:'Tax set-aside deposit'};
+function stMoney(v){ return (v==null||isNaN(v))?'—':(v<0?'-':'')+'$'+Math.abs(Math.round(v)).toLocaleString(); }
+function stSh(v){ if(v==null||isNaN(v)) return '—'; const n=Number(v);
+  return Math.abs(n-Math.round(n))<1e-9 ? Math.round(n).toLocaleString() : n.toLocaleString(undefined,{maximumFractionDigits:4}); }
+function stN(v,d=0){ return (v==null||isNaN(v))?'—':Number(v).toLocaleString(undefined,{maximumFractionDigits:d,minimumFractionDigits:d}); }
+function stPct(a,b){ return b>0?Math.max(0,Math.min(100,a/b*100)):0; }
+function stToday(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function stAccounts(){ const v=window._st.view; if(!v) return [];
+  return [...new Set([...v.items.map(i=>i.account), ...v.keeps.map(k=>k.account), ...Object.keys((v.plan.targets||{}).margin||{})])].sort(); }
+
+function stLiveStatus(sym){            // live engine verdict, '' while loading or unscored
+  const r=(window._st.scores||{})[sym]; return r&&!r.error&&r.score!=null?String(r.status||'').toUpperCase():'';
+}
+function stRating(sym){
+  const r=(window._st.scores||{})[sym];
+  if(!r) return '<span class="pf-meta" title="Loading engine score…">…</span>';
+  if(r.error || r.score==null) return `<span class="pf-meta" title="${escAttr(r.error||'No engine score')}">—</span>`;
+  const st=String(r.status||'').toUpperCase();
+  return `<span class="badge ${['BUY','HOLD','SELL'].includes(st)?st:''}">${escapeHtml(st||'—')}</span> <b>${stN(r.score,1)}</b>`;
+}
+function stratExplainStock(sym){
+  const r=(window._st.scores||{})[sym];
+  openStock((r && r.breakdown) ? r : sym, 'strategy');
+}
+async function stratLoadScores(){
+  const v=window._st.view; if(!v) return; const id=window._st.id;
+  const open=v.items.filter(i=>i.status==='pending'||i.status==='partial').map(i=>i.symbol);
+  const rest=[...v.keeps.map(k=>k.symbol), ...v.items.map(i=>i.symbol)];
+  const syms=[...new Set([...open, ...rest])].filter(sy=>!(window._st.scores||{})[sy] || window._st.scores[sy].error);
+  for(let n=0; n<syms.length; n+=25){
+    if(window._st.id!==id) return;             // user switched plans
+    try{ const r=await fetch(`/api/strategy/plans/${id}/scores?symbols=`+encodeURIComponent(syms.slice(n,n+25).join(',')));
+      const d=await r.json(); if(r.ok) Object.assign(window._st.scores, d.scores||{});
+    }catch(e){ /* best effort — cells show — */ }
+    stratRenderItems(); stratRenderKeeps();
+  }
+}
+async function stratToggleTree(){
+  const t=$('#strat-tree'); const opening=t.classList.contains('hidden');
+  t.classList.toggle('hidden'); $('#strat-caret').textContent=opening?'▾':'▸';
+  if(opening) await stratLoadPlans();
+}
+async function stratLoadPlans(){
+  const t=$('#strat-tree');
+  try{ const r=await fetch('/api/strategy/plans'); const d=await r.json(); if(!r.ok) throw new Error(d.error||'Failed to load plans');
+    window._st.plans=d.plans||[];
+  }catch(e){ t.innerHTML='<div class="pf-meta" style="padding:6px 34px">'+escapeHtml(e.message)+'</div>'; return; }
+  t.innerHTML = window._st.plans.map(p=>`<button class="nav-item fin-sub" id="strat-nav-${p.id}" onclick="showStrategy(${p.id})"><span class="ic">${p.kind==='buy'?'🛒':'📋'}</span><span>${escapeHtml(p.name)}</span></button>`).join('')
+    + `<button class="nav-item fin-sub" onclick="stratImportModal()"><span class="ic">⬆️</span><span>Import plan…</span></button>`;
+}
+async function showStrategy(id){
+  window._st.id=id; window._st.diff=null; window._st.explain=null;
+  const t=$('#strat-tree');
+  if(t.classList.contains('hidden')){ t.classList.remove('hidden'); $('#strat-caret').textContent='▾'; }
+  if(!window._st.plans) await stratLoadPlans();
+  showTab('strategy','strat-nav-'+id);
+  stratLoad();
+}
+function stratRefresh(){ if(window._st.id){ window._st.diff=null; window._st.explain=null; stratLoad(); } }
+
+async function stratLoad(quiet){
+  const out=$('#strat-out'); if(!quiet) out.innerHTML='<div class="spin">Loading plan…</div>';
+  try{ const r=await fetch('/api/strategy/plans/'+window._st.id); const d=await r.json();
+    if(!r.ok) throw new Error(d.error||'Failed to load plan'); window._st.view=d;
+  }catch(e){ out.innerHTML='<div class="card err">'+escapeHtml(e.message)+'</div>'; return; }
+  const p=window._st.view.plan;
+  $('#strat-title').textContent='🎯 '+p.name;
+  if(p.kind==='buy'){ stratLoadBuy(); return; }
+  $('#strat-asof').textContent='Baseline '+(p.baseline_date||'—')+' · records and recommends only — you place trades in your broker';
+  out.innerHTML=`
+    <div class="rp-tools" style="margin:4px 0 0"><button class="ex-btn" onclick="stratFoldAll(true)">Expand all</button><button class="ex-btn" onclick="stratFoldAll(false)">Collapse all</button>
+      <span class="rp-dim">every section on this page, including the report</span></div>
+    <div class="st-sec"><h3>Today's recommendation</h3></div>
+    <div id="st-rec"><div class="spin">Checking the market…</div></div>
+    <div class="st-sec"><h3>Progress &amp; balances</h3></div>
+    <div id="st-summary"></div>
+    <div class="st-sec" id="st-report-h" style="display:none"><h3>Analysis report</h3></div>
+    <div id="st-report"></div>
+    <div class="st-sec"><h3>Sell list</h3><span class="st-filters" id="st-filters"></span><span style="flex:1"></span>
+      <span class="pf-meta" id="st-price-note"></span></div>
+    <div class="st-tbl" id="st-items"></div>
+    <div class="st-sec"><h3>Sales logged</h3><span class="st-filters" id="st-sfilters"></span><span class="pf-meta">Edit or delete a sale if you made a mistake — every change is audit-logged.</span></div>
+    <div class="st-tbl" id="st-sales"></div>
+    <div class="st-sec"><h3>Keep list</h3><span class="pf-meta">Checked against the newest broker snapshot per account.</span></div>
+    <div class="st-tbl" id="st-keeps"></div>
+    <div class="st-sec"><h3>Sync from broker snapshots</h3>
+      <button class="ghost" onclick="stratDiff()">🔄 Compare with latest snapshots</button>
+      <button class="ghost" onclick="showTab('schwab')">🏦 Schwab</button><button class="ghost" onclick="showTab('etrade')">🔗 E*TRADE</button></div>
+    <div id="st-diff"><div class="pf-meta">Take a fresh snapshot on the Schwab / E*TRADE pages after you sell, then compare — detected sales are proposed for you to confirm.</div></div>
+    <div class="st-sec"><h3>Wash-sale watch</h3><span class="pf-meta">Don't buy these back in any account (including IRAs/401(k)) until the window ends.</span></div>
+    <div class="st-tbl" id="st-wash"></div>
+    <div class="st-sec"><h3>Cash &amp; tax tracker</h3></div>
+    <div id="st-cash"></div>
+    <div class="st-sec"><h3>Triggers &amp; notes</h3></div>
+    <div id="st-settings"></div>
+    <details style="margin-top:16px"><summary class="pf-meta" style="cursor:pointer">Audit log</summary><div id="st-audit" style="margin-top:8px"></div></details>`;
+  stratRenderSummary(); stratRenderFilters(); stratRenderItems(); stratRenderSaleFilters(); stratRenderSales(); stratRenderKeeps();
+  stratRenderDiff(); stratRenderWash(); stratRenderCash(); stratRenderSettings(); stratRenderAudit();
+  stratFoldInit();
+  stratLoadRec(); stratLoadPrices(); stratLoadScores(); stratLoadReport();
+}
+// Every titled section folds: click its heading. Folded sections are remembered across reloads (per browser).
+function stratFoldInit(){
+  let shut={}; try{ shut=JSON.parse(localStorage.getItem('st-folded')||'{}'); }catch(e){}
+  document.querySelectorAll('#strat-out .st-sec').forEach(sec=>{ const h=sec.querySelector('h3'); const body=sec.nextElementSibling; if(!h||!body) return;
+    const key=h.textContent.trim(); h.classList.add('st-fold'); h.title='Click to collapse / expand';
+    const set=closed=>{ sec.classList.toggle('st-closed',closed); body.style.display=closed?'none':''; };
+    set(!!shut[key]);
+    const toggle=closed=>{ set(closed); if(closed) shut[key]=1; else delete shut[key];
+      try{ localStorage.setItem('st-folded',JSON.stringify(shut)); }catch(e){} };
+    sec._fold=toggle; h.onclick=()=>toggle(!sec.classList.contains('st-closed')); });
+}
+// Page-level Expand / Collapse all: the page sections, the report's key-numbers block and every report section.
+function stratFoldAll(open){
+  document.querySelectorAll('#strat-out .st-sec').forEach(sec=>{ if(sec._fold) sec._fold(!open); });
+  document.querySelectorAll('#st-report details.rp-top').forEach(d=>d.open=open);
+  rpToggleAll(open);
+}
+
+async function stratLoadRec(){
+  try{ const r=await fetch('/api/strategy/plans/'+window._st.id+'/recommendation'); const d=await r.json();
+    window._st.rec = r.ok ? d : {error:d.error||'Failed'};
+  }catch(e){ window._st.rec={error:String(e)}; }
+  stratRenderRec();
+}
+async function stratLoadPrices(){
+  const n=$('#st-price-note'); if(n) n.textContent='Loading prices…';
+  try{ const r=await fetch('/api/strategy/plans/'+window._st.id+'/prices'); const d=await r.json();
+    window._st.prices = r.ok ? (d.prices||{}) : {};
+  }catch(e){ window._st.prices={}; }
+  const src=Object.values(window._st.prices); const y=src.filter(p=>p.source==='yahoo').length;
+  if(n) n.textContent = src.length ? `Prices: ${y} live (Yahoo, ≤15 min), ${src.length-y} from the latest snapshot` : 'Prices unavailable';
+  stratRenderItems(); stratRenderKeeps();
+}
+
+// ── recommendation + market ──────────────────────────────────────────────────
+function stratRenderRec(){
+  if(stIsBuy()) return stratRenderBuyRec();
+  const box=$('#st-rec'); if(!box) return; const d=window._st.rec;
+  if(!d){ box.innerHTML='<div class="spin">Checking the market…</div>'; return; }
+  if(d.error){ box.innerHTML='<div class="st-rec"><div class="err">'+escapeHtml(d.error)+'</div></div>'; return; }
+  const rec=d.recommendation, mk=d.market||{}, tr=d.triggers||{};
+  const groups={}; (rec.items||[]).forEach(i=>{ (groups[i.account]=groups[i.account]||[]).push(i); });
+  const list=Object.keys(groups).sort().map(a=>`<div style="margin-top:6px"><b>${escapeHtml(a)}</b>: `+
+      groups[a].map(i=>`${escapeHtml(i.symbol)} ${stSh(i.remaining_shares)}`+(i.step!=='WEEK1'?` <span class="pf-meta">(${escapeHtml(ST_STEP[i.step]||i.step)})</span>`:'')).join(', ')+'</div>').join('');
+  const lv=(label,val,extra)=>`<div><span class="pf-meta">${label}</span><b>${val}</b>${extra?`<span class="pf-meta">${extra}</span>`:''}</div>`;
+  const dist=lvl=>(mk.close&&lvl)?` ${(lvl/mk.close*100-100).toFixed(1)}% from here`:'';
+  const h=(m)=>m&&m.hist!=null?(m.hist>=0?'<span class="pos">bullish</span>':'<span class="neg">bearish</span>')+` (${stN(m.hist,2)})`:'—';
+  const market = mk.available ? `
+    <div class="st-lv">
+      ${lv('S&P 500 close ('+escapeHtml(mk.as_of||'')+')', stN(mk.close))}
+      ${lv('50-day avg', stN(mk.ma50), mk.close&&mk.ma50?(mk.close>=mk.ma50?' above':' below'):'')}
+      ${lv('200-day avg', stN(mk.ma200))}
+      ${lv('RSI(14) daily', stN(mk.rsi,1))}
+      ${lv('MACD daily', h(mk.macd))}
+      ${lv('Weekly close', stN(mk.weekly_close))}
+      ${lv('MACD weekly', h(mk.weekly_macd))}
+      ${lv('RSI(14) weekly', stN(mk.weekly_rsi,1))}
+    </div>
+    <div class="st-lv">
+      ${lv('Step 2 at', stN(tr.t2_spx_at_or_above), dist(tr.t2_spx_at_or_above))}
+      ${lv('Step 3 at', stN(tr.t3_spx_at_or_above), dist(tr.t3_spx_at_or_above))}
+      ${lv('Accelerate below', '50-day avg', mk.ma50?' '+stN(mk.ma50):'')}
+      ${lv('Sell all: daily close <', stN(tr.sell_all_daily_close_below), dist(tr.sell_all_daily_close_below))}
+      ${lv('Sell all: weekly close <', stN(tr.sell_all_weekly_close_below), dist(tr.sell_all_weekly_close_below))}
+      ${lv('Deadline', escapeHtml(tr.deadline||'—'))}
+    </div>` : `<div class="pf-meta" style="margin-top:6px">S&amp;P 500 data unavailable right now (${escapeHtml(mk.reason||'Yahoo')}).</div>`;
+  const ex = window._st.explain;
+  box.innerHTML=`<div class="st-rec ${escapeHtml(rec.action)}">
+    <div class="act">${ST_ACTION[rec.action]||escapeHtml(rec.action)}</div>
+    <div>${escapeHtml(rec.reason)}</div>
+    ${rec.data_note?`<div class="pf-meta" style="margin-top:4px">⚠️ ${escapeHtml(rec.data_note)}</div>`:''}
+    ${list?`<div style="margin-top:8px;font-size:13px">${list}</div>`:''}
+    ${rec.next_trigger&&rec.action!=='hold'?`<div class="pf-meta" style="margin-top:6px">Next: ${escapeHtml(rec.next_trigger.text)}</div>`:''}
+    <div class="pf-meta" style="margin-top:6px">Rule: ${escapeHtml(rec.rule)} · deterministic — the same inputs always give the same answer.</div>
+    ${market}
+    ${d.fairlead_stance?`<div style="margin-top:10px;font-size:13px"><b>Fairlead:</b> ${escapeHtml(d.fairlead_stance)}</div>`:''}
+    <div style="margin-top:10px"><button class="ghost" onclick="stratExplain()">💬 Explain in plain English</button>
+      <span id="st-explain">${ex?(ex.error?`<span class="err">${escapeHtml(ex.error)}</span>`:`<div class="card-explain" style="margin-top:8px">${escapeHtml(ex.text)}<div class="pf-meta" style="margin-top:6px">AI-generated (${escapeHtml(ex.provider||'')}) — it explains the rule result above and does not change it.</div></div>`):''}</span></div>
+  </div>`;
+}
+async function stratExplain(){
+  const s=$('#st-explain'); if(s) s.innerHTML='<span class="pf-meta">Writing…</span>';
+  try{ const r=await fetch('/api/strategy/plans/'+window._st.id+'/explain',{method:'POST'}); const d=await r.json();
+    window._st.explain = d.ok ? {text:d.explanation, provider:d.provider} : {error:d.error||'Explanation failed'};
+  }catch(e){ window._st.explain={error:String(e)}; }
+  stratRenderRec();
+}
+
+// ── buy plans (kind:"buy") — deploy a budget in tranches as the S&P 500 falls ──
+const ST_BUY_STEP = {BUY1:'Tranche 1 — now', BUY2:'Tranche 2 — deeper dip', BUY3:'Tranche 3 — near 200-day', WATCH:'Watch — held, not a BUY'};
+Object.assign(ST_ACTION, {buy_now:'🟢 Buy — tranche open', wait:'⏸️ Wait for the next level', stand_down:'🔴 Stop buying',
+  set_budget:'🟡 Set your buy budget', revisit_debt:'🟡 Revisit the debt plan'});
+function stIsBuy(){ const v=window._st.view; return !!(v&&v.plan&&v.plan.kind==='buy'); }
+function stBuyAccounts(){ const v=window._st.view; return v?Object.keys(v.snapshots||{}).sort():[]; }
+function stratLoadBuy(){
+  const out=$('#strat-out'); const p=window._st.view.plan;
+  $('#strat-asof').textContent='Started '+(p.baseline_date||'—')+' · buy plan · records and recommends only — you place trades in your broker';
+  out.innerHTML=`
+    <div class="rp-tools" style="margin:4px 0 0"><button class="ex-btn" onclick="stratFoldAll(true)">Expand all</button><button class="ex-btn" onclick="stratFoldAll(false)">Collapse all</button>
+      <span class="rp-dim">every section on this page, including the report</span></div>
+    <div class="st-sec"><h3>Today's recommendation</h3></div>
+    <div id="st-rec"><div class="spin">Checking the market…</div></div>
+    <div class="st-sec"><h3>Progress &amp; balances</h3></div>
+    <div id="st-summary"></div>
+    <div class="st-sec" id="st-report-h" style="display:none"><h3>Analysis report</h3></div>
+    <div id="st-report"></div>
+    <div class="st-sec"><h3>Buy list</h3><span class="st-filters" id="st-filters"></span><span style="flex:1"></span>
+      <span class="pf-meta" id="st-price-note"></span></div>
+    <div class="st-tbl" id="st-items"></div>
+    <div class="st-sec"><h3>Buys logged</h3><span class="pf-meta">Edit or delete a buy if you made a mistake — every change is audit-logged.</span></div>
+    <div class="st-tbl" id="st-sales"></div>
+    <div class="st-sec"><h3>Wash-sale blocks</h3><span class="pf-meta">Loss sales from your other plans. Buying these back in ANY account before the date disallows the loss.</span></div>
+    <div class="st-tbl" id="st-wash"></div>
+    <div class="st-sec"><h3>Triggers &amp; notes</h3></div>
+    <div id="st-settings"></div>
+    <details style="margin-top:16px"><summary class="pf-meta" style="cursor:pointer">Audit log</summary><div id="st-audit" style="margin-top:8px"></div></details>`;
+  stratRenderBuySummary(); stratRenderBuyFilters(); stratRenderBuyItems(); stratRenderBuys(); stratRenderBlocks();
+  stratRenderBuySettings(); stratRenderAudit(); stratFoldInit();
+  stratLoadRec(); stratLoadPrices(); stratLoadScores(); stratLoadReport();
+}
+const ST_BASIS = {verified:'Verified broker data', engine:'Artik engine output', conditional:'Conditional estimate',
+  assumption:'Assumption — not approved by you', context:'Context (not part of the score)', mixed:'Mixed sources'};
+const ST_BASIS_IC = {verified:'✅', engine:'⚙️', conditional:'🧮', assumption:'✋', context:'📰', mixed:'🧩'};
+async function stratLoadReport(rid){
+  const box=$('#st-report'); if(!box) return; const id=window._st.id;
+  try{ const r=await fetch(`/api/strategy/plans/${id}/reports`+(rid?`?report_id=${rid}`:'')); const d=await r.json();
+    if(window._st.id!==id) return; window._st.report=r.ok?d:null; }catch(e){ window._st.report=null; }
+  stratRenderReport();
+}
+// Column-aware cell formatting: $ / % / scores / verdict chips / agree-disagree / long notes.
+const RP_LONG = /note|reason|driver|risk|breakdown|outside view|why|decision|source|requirement source|multiplier|metrics|call|accounts \(qty\)|company|rate source|open orders|read at|verified name/i;
+function rpKind(col){
+  const l=col.label.toLowerCase();
+  if(/verdict|^rating$|engine rating|^status$/.test(l)) return 'verdict';
+  if(/vs engine/.test(l)) return 'agree';
+  if(/^result$/.test(l)) return 'result';
+  if(col.num && /engine score|^engine$|^score$/.test(l)) return 'score';
+  if(col.num && /\$/.test(col.label)) return 'money';
+  if(col.num && /%/.test(col.label)) return 'pct';
+  if(col.num) return 'num';
+  if(RP_LONG.test(l)) return 'long';
+  return 'text';
+}
+function rpVerdict(v){
+  const t=String(v).toUpperCase(); const k=/STRONG BUY|^BUY/.test(t)?'buy':/^HOLD|WATCHLIST|NEUTRAL|EQUAL/.test(t)?'hold':/SELL|AVOID|EXIT|TRIM/.test(t)?'sell':'na';
+  return `<span class="rp-chip ${k}">${escapeHtml(String(v))}</span>`;
+}
+function rpCell(v,kind){
+  if(v==null||v==='') return '<span class="rp-dim">—</span>';
+  if(typeof v==='number'){
+    const neg=v<0;
+    if(kind==='money'){ const a=Math.abs(v); const t=a>=1000?a.toLocaleString(undefined,{maximumFractionDigits:0}):a.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+      return `<span class="${neg?'neg':''}">${neg?'−':''}$${t}</span>`; }
+    if(kind==='pct') return `<span class="${neg?'neg':''}">${v.toLocaleString(undefined,{maximumFractionDigits:3})}%</span>`;
+    if(kind==='score'){ const k=v>=75?'buy':v>=50?'hold':'sell'; return `<span class="rp-score ${k}">${v.toFixed(1)}</span>`; }
+    return `<span class="${neg?'neg':''}">${v.toLocaleString(undefined,{maximumFractionDigits:4})}</span>`;
+  }
+  const t=String(v);
+  if(kind==='verdict') return rpVerdict(t);
+  if(kind==='agree'){ const k=/^agrees/i.test(t)?'buy':/DISAGREE/.test(t)?'sell':/partly/i.test(t)?'hold':'na'; return `<span class="rp-chip ${k}">${escapeHtml(t)}</span>`; }
+  if(kind==='result'){ const k=/SHORT/i.test(t)?'sell':/^ok/i.test(t)?'buy':'na'; return `<span class="rp-chip ${k}">${escapeHtml(t)}</span>`; }
+  return escapeHtml(t);
+}
+function rpTable(t,si,ti){
+  const kinds=t.columns.map(rpKind); const id=`rp-${si}-${ti}`;
+  if(t.rows.length && t.rows.length<=4 && t.columns.length>8){      // short + wide → one column per row, easier to read
+    const head=`<th>Field</th>${t.rows.map(r=>`<th class="num">${rpCell(r[0],kinds[0])}${t.rows[0].length>1&&kinds[1]==='text'?' · '+rpCell(r[1],'text'):''}</th>`).join('')}`;
+    const skip=kinds[1]==='text'?2:1;
+    const body=t.columns.slice(skip).map((c,j)=>{const i=j+skip; return `<tr><td>${escapeHtml(c.label)}</td>${t.rows.map(r=>`<td class="${c.num?'num':''} k-${kinds[i]}">${rpCell(r[i],kinds[i])}</td>`).join('')}</tr>`;}).join('');
+    return `<div class="rp-tblbox">${t.title?`<div class="rp-tblbar"><b>${escapeHtml(t.title)}</b></div>`:''}
+      <div class="rp-scroll"><table class="rp-t rp-tx" id="${id}"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>
+      ${t.note?`<div class="rp-note">ℹ️ ${escapeHtml(t.note)}</div>`:''}</div>`;
+  }
+  const head=t.columns.map((c,i)=>`<th class="${c.num?'num':''} k-${kinds[i]}">${escapeHtml(c.label)}</th>`).join('');
+  const big=t.rows.length>12;
+  // Tables with an Action / Account / Tier column get view + account pickers (e.g. "final portfolio after sales").
+  const ai=big?t.columns.findIndex(c=>/^action$/i.test(c.label)):-1, ci=big?t.columns.findIndex(c=>/^account$/i.test(c.label)):-1;
+  const tci=big?t.columns.findIndex(c=>/^tier$/i.test(c.label)):-1;
+  const actKind=v=>{const a=String(v||''); return /^sell/i.test(a)?'sell':/^optional|^trim/i.test(a)?'opt':'keep';};
+  const body=t.rows.map(r=>`<tr${ai>=0?` data-act="${actKind(r[ai])}"`:''}${ci>=0?` data-acct="${escAttr(String(r[ci]||''))}"`:''}${tci>=0?` data-tier="${rpTierRank(r[tci])}"`:''}>${r.map((v,i)=>`<td class="${t.columns[i].num?'num':''} k-${kinds[i]}" data-v="${typeof v==='number'?v:''}">${rpCell(v,kinds[i])}</td>`).join('')}</tr>`).join('');
+  const accts=ci>=0?[...new Set(t.rows.map(r=>String(r[ci]||'')))]:[];
+  let views='';
+  if(tci>=0){ const tiers=[...new Map(t.rows.map(r=>[rpTierRank(r[tci]),String(r[tci])])).entries()].filter(([k])=>k<99).sort((a,b)=>a[0]-b[0]);
+    views=`<option value="">All positions</option><optgroup label="What to sell at each step">${tiers.map(([k,l])=>`<option value="sell:${k}">Sell at ${escapeHtml(l)}</option>`).join('')}</optgroup>
+      <optgroup label="What you hold after each step">${tiers.map(([k,l])=>`<option value="after:${k}">Holdings after ${escapeHtml(l)}</option>`).join('')}</optgroup>`; }
+  else if(ai>=0) views=`<option value="">All positions</option><option value="sell">To sell (incl. optional)</option><option value="final">Final portfolio — after all sales</option>`;
+  const pickers=(views?`<select class="rp-find" id="${id}-view" onchange="rpFilter('${id}')" title="Which rows to show">${views}</select>`:'')
+    +(accts.length>1?`<select class="rp-find" id="${id}-acct" onchange="rpFilter('${id}')"><option value="">All accounts</option>${accts.map(a=>`<option value="${escAttr(a)}">${escapeHtml(a)}</option>`).join('')}</select>`:'');
+  const sumCols=t.columns.map((c,i)=>kinds[i]==='money'&&!/price/i.test(c.label)?i:-1).filter(i=>i>=0);
+  // Position tables (have a Ticker column) get a pinned Total row that follows the filters.
+  const tki=t.columns.findIndex(c=>/^ticker$/i.test(c.label)); const foot=tki>=0&&sumCols.length;
+  const tfoot=foot?`<tfoot><tr class="rp-total">${t.columns.map((c,i)=>i===0?`<td>Total</td>`:i===tki?`<td id="${id}-fn"></td>`
+    :`<td class="${c.num?'num':''}" ${sumCols.includes(i)?`id="${id}-f${i}"`:''}></td>`).join('')}</tr></tfoot>`:'';
+  const sumLine=big&&sumCols.length&&(ai>=0||tci>=0)?`<div class="rp-note" id="${id}-sum" data-cols="${sumCols.join(',')}"></div>`:'';
+  const out=`<div class="rp-tblbox">
+    <div class="rp-tblbar">${t.title?`<b>${escapeHtml(t.title)}</b>`:''}<span class="rp-dim">${t.rows.length} row${t.rows.length===1?'':'s'} · ${t.columns.length} columns</span><span style="flex:1"></span>
+      ${pickers}${big?`<input class="rp-find" id="${id}-q" placeholder="Filter rows…" oninput="rpFilter('${id}')">`:''}</div>
+    ${sumLine}
+    <div class="rp-scroll ${big?'tall':''}"><table class="rp-t" id="${id}" ${foot?`data-foot="${sumCols.join(',')}"`:''}><thead><tr>${head}</tr></thead><tbody>${body}</tbody>${tfoot}</table></div>
+    ${t.note?`<div class="rp-note">ℹ️ ${escapeHtml(t.note)}</div>`:''}</div>`;
+  if(sumLine||foot) setTimeout(()=>rpFilter(id),0);
+  return out;
+}
+// Tier label → step order: Monday (open) 0, Into the bounce 1, Monday (optional) 2, Tier A 3, Tier B 4 …; Keep / anything else 99.
+function rpTierRank(v){ const t=String(v||'').trim(); if(/optional/i.test(t)) return 2; if(/bounce/i.test(t)) return 1; if(/^mon/i.test(t)) return 0;
+  const m=t.match(/^tier\s*([a-z])/i); return m?3+m[1].toUpperCase().charCodeAt(0)-65:99; }
+// Text filter + view + account, then a live total of the visible rows.
+// Views: "sell:N" = rows sold at step N; "after:N" = rows still held after steps 0..N (with realized-to-date);
+// legacy tables without a Tier column use "sell" / "final" from the Action column.
+function rpFilter(id){
+  const g=s=>document.getElementById(id+s); const q=(g('-q')?.value||'').trim().toLowerCase();
+  const view=g('-view')?.value||'', acct=g('-acct')?.value||''; const [vk,vn]=view.split(':'); const step=+vn;
+  const sb=g('-sum'); const ths=[...document.querySelectorAll(`#${id} thead th`)];
+  let cols=sb?sb.dataset.cols.split(',').map(Number):[];
+  const ri=ths.findIndex(th=>/^\s*realized/i.test(th.textContent));
+  if(vk==='after'||view==='final') cols=cols.filter(i=>!/proceed|^\s*realized/i.test(ths[i]?.textContent||''));
+  let n=0, done=0; const sums={};
+  document.querySelectorAll(`#${id} tbody tr`).forEach(tr=>{
+    const a=tr.dataset.act, tr_=tr.dataset.tier!=null?+tr.dataset.tier:null;
+    const base=(!q||tr.textContent.toLowerCase().includes(q))&&(!acct||tr.dataset.acct===acct);
+    let ok=base;
+    if(ok&&vk==='sell'&&vn!=null) ok=tr_===step; else if(ok&&vk==='after') ok=tr_>step;
+    else if(ok&&view==='sell') ok=(a==='sell'||a==='opt'); else if(ok&&view==='final') ok=a!=='sell';
+    if(base&&vk==='after'&&tr_<=step&&ri>=0){ const v=parseFloat(tr.children[ri]?.dataset.v); if(!isNaN(v)) done+=v; }
+    tr.style.display=ok?'':'none'; if(!ok) return; n++;
+    cols.forEach(i=>{const v=parseFloat(tr.children[i]?.dataset.v); if(!isNaN(v)) sums[i]=(sums[i]||0)+v;});
+  });
+  const tb=document.getElementById(id); const fc=tb?.dataset.foot?tb.dataset.foot.split(',').map(Number):[];
+  if(fc.length){ const fs={}; tb.querySelectorAll('tbody tr').forEach(tr=>{ if(tr.style.display==='none') return;
+      fc.forEach(i=>{const v=parseFloat(tr.children[i]?.dataset.v); if(!isNaN(v)) fs[i]=(fs[i]||0)+v;}); });
+    fc.forEach(i=>{const e=document.getElementById(`${id}-f${i}`); if(e) e.innerHTML=rpCell(Math.round(fs[i]||0),'money');});
+    const fn=document.getElementById(`${id}-fn`); if(fn) fn.textContent=`${n} shown`; }
+  if(sb) sb.innerHTML=`<b>${n} position${n===1?'':'s'} shown</b>`+cols.map(i=>` · ${escapeHtml(ths[i]?.textContent||'')}: <b>${rpCell(Math.round(sums[i]||0),'money')}</b>`).join('')
+      +(vk==='after'&&ri>=0?` · Realized gain/loss through this step: <b>${rpCell(Math.round(done),'money')}</b> <span class="rp-dim">(held value at Friday prices)</span>`:'')
+      +(view==='final'?' · <span class="rp-dim">Remaining = what you hold after every recommended sale (optional trims included).</span>':'');
+}
+function rpToggleAll(open){ document.querySelectorAll('#st-report details.rp-sec').forEach(d=>d.open=open); }
+function stratRenderReport(){
+  const box=$('#st-report'); if(!box) return; const d=window._st.report;
+  const hd=$('#st-report-h'); if(hd) hd.style.display=(d&&d.report)?'':'none';
+  if(!d||!d.report){ box.innerHTML=''; return; }
+  const rp=d.report, c=rp.content||{}; const sup=!!rp.superseded_at;
+  const hist=(d.reports||[]).map(x=>`<option value="${x.id}" ${x.id===rp.id?'selected':''}>#${x.id} · ${escapeHtml(x.created_at.slice(0,16).replace('T',' '))}${x.superseded_at?' (superseded)':' (current)'}</option>`).join('');
+  const kpis=(c.kpis||[]).map(k=>`<div class="rp-kpi ${escAttr(k.tone||'')}"><div class="rp-kpi-l">${escapeHtml(k.label)}</div><div class="rp-kpi-v">${escapeHtml(k.value)}</div>${k.sub?`<div class="rp-kpi-s">${escapeHtml(k.sub)}</div>`:''}</div>`).join('');
+  const secs=(c.sections||[]).map((sec,si)=>{
+    const nrows=(sec.tables||[]).reduce((a,t)=>a+t.rows.length,0);
+    const meta=[(sec.tables||[]).length?`${sec.tables.length} table${sec.tables.length>1?'s':''} · ${nrows} rows`:'', (sec.bullets||[]).length?`${sec.bullets.length} points`:''].filter(Boolean).join(' · ');
+    return `<details class="rp-sec b-${escAttr(sec.basis||'mixed')}" ${sec.key==='recommendation'?'open':''}>
+      <summary><span class="rp-chev">›</span><span class="rp-ic">${ST_BASIS_IC[sec.basis]||'📄'}</span>
+        <span class="rp-title">${escapeHtml(sec.title)}</span>
+        <span class="rp-basis">${escapeHtml(ST_BASIS[sec.basis]||'')}</span><span style="flex:1"></span><span class="rp-dim rp-meta">${meta}</span></summary>
+      <div class="rp-body">
+        ${(sec.paragraphs||[]).map(x=>`<p class="rp-p">${mdLite(x)}</p>`).join('')}
+        ${(sec.bullets||[]).length?`<ul class="rp-ul">${sec.bullets.map(x=>`<li>${mdLite(x)}</li>`).join('')}</ul>`:''}
+        ${(sec.tables||[]).map((t,ti)=>rpTable(t,si,ti)).join('')}</div></details>`;}).join('');
+  box.innerHTML=`<div class="rp-wrap">
+    <div class="rp-head"><div><div class="rp-h1">📊 ${escapeHtml(rp.title)}</div>
+        <div class="rp-dim" style="margin-top:4px">${escapeHtml(c.as_of||rp.as_of)}</div></div><span style="flex:1"></span>
+      <span class="st-pill ${sup?'warn':'done'}">${sup?'superseded '+escapeHtml((rp.superseded_at||'').slice(0,10)):'current'}</span>
+      <select class="rp-hist" onchange="stratLoadReport(+this.value)" title="Report history">${hist}</select></div>
+    ${kpis||c.summary?`<details class="rp-top" ${localStorage.getItem('rp-top-closed')?'':'open'} ontoggle="try{this.open?localStorage.removeItem('rp-top-closed'):localStorage.setItem('rp-top-closed','1')}catch(e){}">
+      <summary><span class="rp-chev">›</span> Key numbers &amp; summary</summary>
+      ${kpis?`<div class="rp-kpis">${kpis}</div>`:''}
+      ${c.summary?`<div class="rp-summary">${mdLite(c.summary)}</div>`:''}</details>`:''}
+    <div class="rp-tools"><button class="ex-btn" onclick="rpToggleAll(true)">Expand all</button><button class="ex-btn" onclick="rpToggleAll(false)">Collapse all</button>
+      <span class="rp-dim">Saved ${escapeHtml(rp.created_at.replace('T',' ').replace('Z',' UTC'))} · records and recommends only — no order is ever placed from this page.</span></div>
+    ${secs}</div>`;
+}
+function stratRenderBuySummary(){
+  const box=$('#st-summary'); const v=window._st.view; if(!box||!v) return; const p=v.progress;
+  const bar=(a,b)=>`<div class="st-bar ${b>0&&a>=b-0.5?'ok':''}"><i style="width:${stPct(a,b).toFixed(1)}%"></i></div>`;
+  const steps=Object.entries(p.steps).map(([k,s])=>`<div style="margin-top:8px"><div class="st-row"><span>${escapeHtml(ST_BUY_STEP[k]||k)} · ${stN(s.alloc_pct,1)}%</span><span>${stMoney(s.bought_value)} / ${stMoney(s.target_value)}</span></div>${bar(s.bought_value,s.target_value)}</div>`).join('');
+  const t=v.plan.triggers||{}; const rv=t.revisit_debt_on; const days=rv?Math.ceil((new Date(rv+'T00:00:00')-new Date())/86400000):null;
+  const snaps=Object.entries(v.snapshots||{}).sort().map(([a,d])=>`<div class="st-row"><span>${escapeHtml(a)}</span><span class="pf-meta">snapshot ${escapeHtml(d)}</span></div>`).join('');
+  box.innerHTML=`<div class="st-grid">
+    <div class="st-card"><h4>Buy budget (new margin)</h4>
+      <div class="big">${p.budget>0?stMoney(p.budget):'<span class="neg">not set</span>'}</div>
+      <div class="inline" style="margin-top:8px"><input type="number" step="any" min="0" id="st-b-budget" placeholder="e.g. 100000" value="${p.budget>0?escAttr(p.budget):''}" style="flex:1">
+        <button class="cta-sm primary" style="flex:0 0 auto;padding:8px 14px" onclick="stratSaveBudget()">Save</button></div>
+      <div class="err" id="st-b-err"></div>
+      <div class="pf-meta" style="margin-top:6px">Every row is a % of this number, so changing it rescales the whole plan. This is new margin debt on top of the September balance.</div></div>
+    <div class="st-card"><h4>Deployed</h4><div class="big">${p.pct_deployed.toFixed(0)}% <span class="pf-meta">${stMoney(p.deployed)} of ${stMoney(p.budget)}</span></div>
+      ${bar(p.deployed,p.budget)}${steps}</div>
+    <div class="st-card"><h4>Timeline</h4>
+      ${rv?`<div class="st-row"><span>Revisit September debt plan</span><b>${escapeHtml(rv)}</b></div><div class="pf-meta">${days>=0?days+' days left to buy':'passed — stop new buys'}</div>`:''}
+      <div style="margin-top:10px"><div class="pf-meta">Positions read from:</div>${snaps||'<div class="pf-meta">No broker snapshots.</div>'}</div>
+      <div class="pf-meta" style="margin-top:6px">Logged sales and buys after each snapshot are applied on top.</div></div>
+  </div>${stratBuyAccountsCard(v.plan.targets||{})}`;
+}
+function stratBuyAccountsCard(t){
+  const acc=Object.entries(t.accounts||{}); if(!acc.length) return '';
+  const m=x=>x==null?'—':stMoney(x); const sum=k=>acc.reduce((a,[,r])=>a+(+r[k]||0),0);
+  const sc=r=>r.engine_score==null?'—':`<b>${stN(r.engine_score,1)}</b>`;
+  const mix=r=>`<span class="pos">${m(r.buy_value)}</span> · ${m(r.hold_value)} · <span class="neg">${m(r.sell_value)}</span>${r.unscored_value?` · <span class="pf-meta">${m(r.unscored_value)} unscored</span>`:''}`;
+  const rows=acc.map(([a,r])=>`<tr class="row"><td>${escapeHtml(a)}</td><td class="num">${m(r.market_value)}</td><td class="num">${r.margin_owed?'<span class="neg">−'+m(r.margin_owed)+'</span>':'—'}</td>
+    <td class="num">${m(r.net_value)}</td><td class="num">${r.equity_pct==null?'—':stN(r.equity_pct,1)+'%'}</td><td class="num">${m(r.maint_excess)}</td><td class="num">${r.margin_rate==null?'—':stN(r.margin_rate,3)+'%'}</td><td class="num"><b>${m(r.buying_power)}</b></td>
+    <td class="num">${sc(r)}</td><td class="num" style="white-space:nowrap">${mix(r)}</td><td class="pf-meta">${escapeHtml(r.as_of||'')}</td></tr>`).join('');
+  return `<div class="st-sec"><h3>Accounts — balances &amp; engine read</h3><span class="pf-meta">As read from the broker. Buying power is each broker's overnight limit for that account — accounts can't be pooled, and it is not a budget.</span></div>
+    <div class="st-tbl"><table><thead><tr><th>Account</th><th class="num">Market value</th><th class="num">Margin owed</th><th class="num">Net value</th><th class="num">Equity %</th><th class="num" title="Equity above the broker's maintenance requirement">Maint. excess</th><th class="num">Margin rate</th>
+      <th class="num" title="OVERNIGHT buying power for marginable stock (Schwab: Cash + Borrowing · E*TRADE: marginable purchasing power). Not intraday.">Overnight buying power</th><th class="num" title="Value-weighted engine score of the holdings">Engine score</th><th class="num">BUY · HOLD · SELL $</th><th>As of</th></tr></thead>
+    <tbody>${rows}</tbody><tfoot><tr><td><b>Total</b></td><td class="num"><b>${m(sum('market_value'))}</b></td><td class="num"><b class="neg">−${m(sum('margin_owed'))}</b></td><td class="num"><b>${m(sum('net_value'))}</b></td><td></td><td class="num"><b>${m(sum('maint_excess'))}</b></td><td></td>
+      <td class="num" title="Per-account limits — they cannot be pooled"><b>${m(sum('buying_power'))}</b></td><td></td><td class="num" style="white-space:nowrap"><span class="pos">${m(sum('buy_value'))}</span> · ${m(sum('hold_value'))} · <span class="neg">${m(sum('sell_value'))}</span></td><td></td></tr></tfoot></table></div>`;
+}
+async function stratSaveBudget(){
+  const val=$('#st-b-budget').value.trim(); $('#st-b-err').textContent='';
+  const r=await fetch('/api/strategy/plans/'+window._st.id,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({buy_budget:val})});
+  const d=await r.json(); if(!r.ok){ $('#st-b-err').textContent=d.error||'Failed'; return; }
+  window._st.rec=null; stratLoad(true);
+}
+function stratRenderBuyFilters(){
+  const box=$('#st-filters'); if(!box) return; const f=window._st.filt;
+  const opt=(vals,cur,labels)=>vals.map(x=>`<option value="${escAttr(x)}" ${x===cur?'selected':''}>${escapeHtml(labels?labels[x]||x:x)}</option>`).join('');
+  box.innerHTML=`<select onchange="window._st.filt.step=this.value;stratRenderItems()"><option value="">All tranches</option>${opt(Object.keys(ST_BUY_STEP),f.step,ST_BUY_STEP)}</select>
+    <select onchange="window._st.filt.status=this.value;stratRenderItems()">${opt(['open','done','watch','hold','sell','all'],f.status,{open:'To buy',done:'Done',watch:'Watch list',hold:'Rated HOLD',sell:'Rated SELL',all:'All'})}</select>`;
+}
+function stratRenderBuyItems(){
+  const box=$('#st-items'); const v=window._st.view; if(!box||!v) return; const f=window._st.filt; const px=window._st.prices||{};
+  const blocked=Object.fromEntries((v.wash_blocks||[]).map(b=>[b.symbol,b]));
+  const rows=v.items.filter(i=>(!f.step||i.step===f.step)&&
+    (f.status==='all'||(f.status==='open'?(i.status==='pending'||i.status==='partial'):f.status==='watch'?i.status==='watch'
+      :(f.status==='hold'||f.status==='sell')?stLiveStatus(i.symbol)===f.status.toUpperCase():(i.status==='done'||i.status==='skipped'))));
+  if(!rows.length){ const wait=(f.status==='hold'||f.status==='sell')&&v.items.some(i=>!(window._st.scores||{})[i.symbol]);
+    box.innerHTML=`<div class="pf-meta" style="padding:14px">${wait?'Loading engine ratings…':'Nothing here for these filters.'}</div>`; return; }
+  let tgt=0, left=0;
+  const body=rows.map(i=>{ const p=px[i.symbol]; const pos=(v.positions||{})[i.symbol]||{shares:0,accounts:{}};
+    const est=p&&p.price?i.remaining_value/p.price:null; tgt+=i.target_value; left+=i.remaining_value;
+    const held=pos.shares?`${stSh(pos.shares)} sh${p?' · '+stMoney(pos.shares*p.price):''}`:'—';
+    const acct=Object.entries(pos.accounts||{}).map(([a,q])=>`${a}: ${stSh(q)}`).join('\n');
+    const b=blocked[i.symbol];
+    return `<tr class="row"><td>${escapeHtml(ST_BUY_STEP[i.step]||i.step)}</td><td class="tick" title="${escAttr(i.thesis||'')}" style="cursor:help">${escapeHtml(i.symbol)}${b?` <span class="st-pill warn" title="Loss sale ${escAttr(b.loss_sale_date)}">wash-sale until ${escapeHtml(b.clear_on)}</span>`:''}</td>
+      <td style="white-space:nowrap">${stRating(i.symbol)}</td>
+      <td class="num">${stN(i.alloc_pct,2)}%</td><td class="num">${stMoney(i.target_value)}</td><td class="num">${stMoney(i.bought_value)}</td><td class="num">${stMoney(i.remaining_value)}</td>
+      <td class="num">${p?'$'+stN(p.price,2):'—'}${p&&p.source==='snapshot'?'<span class="pf-meta"> snap</span>':''}</td>
+      <td class="num">${est!=null?stSh(Math.floor(est*100)/100):'—'}</td>
+      <td class="num" title="${escAttr(acct)}">${held}</td>
+      <td><span class="st-pill ${escAttr(i.status)}">${escapeHtml(i.status)}</span>${i.overbought?' <span class="st-pill warn">over plan</span>':''}</td>
+      <td class="st-act" style="white-space:nowrap"><button class="ex-btn" onclick="stratExplainStock('${jsStr(i.symbol)}')">Explain →</button>
+        ${i.status==='done'||i.status==='watch'?'':`<button class="ex-btn" onclick="stratBuyModal(${i.id})">Log buy</button>`}
+        ${i.status==='pending'?`<button class="ex-btn" title="Skip this item" onclick="stratItemStatus(${i.id},'skipped')">Skip</button>`:''}
+        ${i.status==='skipped'?`<button class="ex-btn" onclick="stratItemStatus(${i.id},'pending')">Unskip</button>`:''}</td></tr>`; }).join('');
+  box.innerHTML=`<table><thead><tr><th>Tranche</th><th>Symbol</th><th title="Live engine rating: BUY ≥ 75 · HOLD 50–74 · SELL &lt; 50">Rating</th><th class="num">% of budget</th><th class="num">Target $</th><th class="num">Bought $</th><th class="num">Left $</th>
+    <th class="num">Price</th><th class="num" title="Left $ ÷ price, rounded down">≈ Shares to buy</th><th class="num" title="All accounts — hover for the split">Held now</th><th>Status</th><th class="st-act"></th></tr></thead>
+    <tbody>${body}</tbody>
+    <tfoot><tr><td colspan="4" class="pf-meta">${rows.length} item(s)</td><td class="num"><b>${stMoney(tgt)}</b></td><td></td><td class="num"><b>${stMoney(left)}</b></td><td colspan="5" class="pf-meta">Hover a symbol for why it is on the list.</td></tr></tfoot></table>`;
+}
+function stratRenderBuys(){
+  const box=$('#st-sales'); const v=window._st.view; if(!box||!v) return;
+  const rows=(v.buys||[]).filter(s=>!s.deleted_at);
+  if(!rows.length){ box.innerHTML='<div class="pf-meta" style="padding:14px">No buys logged yet.</div>'; return; }
+  let tot=0;
+  const body=rows.slice().reverse().map(s=>{ tot+=s.proceeds||0; const it=v.items.find(i=>i.id===s.item_id);
+    return `<tr class="row"><td>${escapeHtml(s.trade_date)}</td><td>${escapeHtml(it?(ST_BUY_STEP[it.step]||it.step):'—')}</td><td>${escapeHtml(s.account)}</td><td class="tick">${escapeHtml(s.symbol)}</td>
+      <td class="num">${stSh(s.shares)}</td><td class="num">$${stN(s.price,2)}</td><td class="num">${stMoney(s.proceeds)}</td>
+      <td class="st-act"><button class="ex-btn" onclick="stratSaleModal(null,${s.id})">Edit</button><button class="ex-btn" onclick="stratDeleteSale(${s.id})">Delete</button></td></tr>`; }).join('');
+  box.innerHTML=`<table><thead><tr><th>Date</th><th>Tranche</th><th>Account</th><th>Symbol</th><th class="num">Shares</th><th class="num">Price</th><th class="num">Cost</th><th class="st-act"></th></tr></thead>
+    <tbody>${body}</tbody><tfoot><tr><td colspan="6" class="pf-meta">${rows.length} buy(s)</td><td class="num"><b>${stMoney(tot)}</b></td><td></td></tr></tfoot></table>`;
+}
+function stratRenderBlocks(){
+  const box=$('#st-wash'); const v=window._st.view; if(!box||!v) return; const rows=v.wash_blocks||[];
+  box.innerHTML=rows.length?`<table><thead><tr><th>Symbol</th><th>Loss sale</th><th>OK to buy from</th><th class="num">Days left</th><th>In this plan?</th></tr></thead><tbody>`+
+    rows.map(b=>`<tr class="row"><td class="tick">${escapeHtml(b.symbol)}</td><td>${escapeHtml(b.loss_sale_date)}</td><td><b>${escapeHtml(b.clear_on)}</b></td><td class="num">${b.days_left}</td>
+      <td>${v.items.some(i=>i.symbol===b.symbol)?'<span class="st-pill warn">yes — held back</span>':'no'}</td></tr>`).join('')+'</tbody></table>'
+    :'<div class="pf-meta" style="padding:14px">No open wash-sale windows.</div>';
+}
+function stratBuyModal(itemId){
+  const v=window._st.view; const it=v.items.find(i=>i.id===itemId); const px=(window._st.prices||{})[it.symbol];
+  const est=px&&px.price?Math.floor(it.remaining_value/px.price*100)/100:'';
+  const accts=stBuyAccounts(); const pos=((v.positions||{})[it.symbol]||{}).accounts||{};
+  const def=Object.keys(pos).sort((a,b)=>pos[b]-pos[a])[0]||accts[0]||'';
+  const b=(v.wash_blocks||[]).find(x=>x.symbol===it.symbol);
+  $('#strat-modal-card').innerHTML=`<h2>Log a buy</h2>
+    <div class="pf-meta"><b>${escapeHtml(it.symbol)}</b> · ${escapeHtml(ST_BUY_STEP[it.step]||it.step)} · ${stMoney(it.remaining_value)} left of ${stMoney(it.target_value)}</div>
+    ${b?`<div class="err" style="margin-top:8px">⚠️ Wash-sale window open until ${escapeHtml(b.clear_on)} — buying now disallows the ${escapeHtml(b.loss_sale_date)} loss.</div>`:''}
+    <div class="fld" style="margin-top:14px"><label>Account</label><select id="st-b-acct">${accts.map(a=>`<option ${a===def?'selected':''}>${escapeHtml(a)}</option>`).join('')}</select></div>
+    <div class="row2"><div class="fld"><label>Shares bought</label><input type="number" step="any" min="0" id="st-b-sh" value="${escAttr(est)}"></div>
+      <div class="fld"><label>Price per share</label><input type="number" step="any" min="0" id="st-b-px" value="${escAttr(px?px.price.toFixed(2):'')}"></div>
+      <div class="fld"><label>Trade date</label><input type="text" id="st-b-dt" value="${escAttr(stToday())}" placeholder="YYYY-MM-DD"></div></div>
+    <div class="pf-meta" id="st-b-calc"></div><div class="err" id="st-b-merr"></div>
+    <div class="inline" style="margin-top:14px;justify-content:flex-end"><button class="ghost" onclick="stratCloseModal()">Cancel</button>
+      <button class="cta-sm primary" id="st-b-save" style="flex:0 0 auto;padding:8px 18px" onclick="stratSaveBuy(${it.id})">Log buy</button></div>`;
+  const calc=()=>{ const s=num($('#st-b-sh').value), p=num($('#st-b-px').value);
+    $('#st-b-calc').textContent=(s&&p)?`Cost ≈ ${stMoney(s*p)}`+(s*p>it.remaining_value+1?` — ${stMoney(s*p-it.remaining_value)} over this row's target`:''):''; };
+  ['#st-b-sh','#st-b-px'].forEach(q=>$(q).oninput=calc); calc();
+  $('#strat-modal').classList.remove('hidden');
+}
+async function stratSaveBuy(itemId){
+  const err=$('#st-b-merr'); err.textContent='';
+  const body={item_id:itemId, account:$('#st-b-acct').value, shares:num($('#st-b-sh').value), price:num($('#st-b-px').value), trade_date:$('#st-b-dt').value.trim()};
+  if(!(body.shares>0)||!(body.price>0)||!/^\d{4}-\d{2}-\d{2}$/.test(body.trade_date)){ err.textContent='Shares and price must be above 0 and the date YYYY-MM-DD.'; return; }
+  $('#st-b-save').disabled=true;
+  const r=await fetch(`/api/strategy/plans/${window._st.id}/sales`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const d=await r.json(); $('#st-b-save').disabled=false; if(!r.ok){ err.textContent=d.error||'Failed'; return; }
+  stratCloseModal(); window._st.rec=null; stratLoad(true);
+}
+function stratRenderBuyRec(){
+  const box=$('#st-rec'); if(!box) return; const d=window._st.rec;
+  if(!d){ box.innerHTML='<div class="spin">Checking the market…</div>'; return; }
+  if(d.error){ box.innerHTML='<div class="st-rec"><div class="err">'+escapeHtml(d.error)+'</div></div>'; return; }
+  const rec=d.recommendation, mk=d.market||{}, tr=d.triggers||{}; const px=window._st.prices||{};
+  const list=(rec.items||[]).map(i=>{ const p=px[i.symbol]; const sh=p&&p.price?Math.floor(i.remaining_value/p.price*100)/100:null;
+    return `${escapeHtml(i.symbol)} ${stMoney(i.remaining_value)}${sh!=null?` <span class="pf-meta">≈ ${stSh(sh)} sh</span>`:''}`; }).join(' · ');
+  const held=(rec.blocked||[]).map(b=>`${escapeHtml(b.symbol)} (until ${escapeHtml(b.clear_on)})`).join(', ');
+  const lv=(label,val,extra)=>`<div><span class="pf-meta">${label}</span><b>${val}</b>${extra?`<span class="pf-meta">${extra}</span>`:''}</div>`;
+  const dist=lvl=>(mk.close&&lvl)?` ${(lvl/mk.close*100-100).toFixed(1)}% from here`:'';
+  const h=(m)=>m&&m.hist!=null?(m.hist>=0?'<span class="pos">bullish</span>':'<span class="neg">bearish</span>')+` (${stN(m.hist,2)})`:'—';
+  const market = mk.available ? `
+    <div class="st-lv">
+      ${lv('S&P 500 close ('+escapeHtml(mk.as_of||'')+')', stN(mk.close))}
+      ${lv('50-day avg', stN(mk.ma50), mk.close&&mk.ma50?(mk.close>=mk.ma50?' above':' below'):'')}
+      ${lv('200-day avg', stN(mk.ma200), dist(mk.ma200))}
+      ${lv('RSI(14) daily', stN(mk.rsi,1))}
+      ${lv('MACD daily', h(mk.macd))}
+      ${lv('MACD weekly', h(mk.weekly_macd))}
+    </div>
+    <div class="st-lv">
+      ${lv('Tranche 1', 'below 50-day', mk.ma50?' '+stN(mk.ma50):'')}
+      ${lv('Tranche 2 at ≤', stN(tr.buy2_spx_at_or_below), dist(tr.buy2_spx_at_or_below))}
+      ${lv('Tranche 3 at ≤', stN(tr.buy3_spx_at_or_below), dist(tr.buy3_spx_at_or_below)+(tr.buy3_rsi_at_or_below?` or RSI ≤ ${stN(tr.buy3_rsi_at_or_below)}`:''))}
+      ${lv('Stop buying: close <', stN(tr.stop_buying_daily_close_below), dist(tr.stop_buying_daily_close_below))}
+      ${lv('Revisit debt', escapeHtml(tr.revisit_debt_on||'—'))}
+    </div>` : `<div class="pf-meta" style="margin-top:6px">S&amp;P 500 data unavailable right now (${escapeHtml(mk.reason||'Yahoo')}).</div>`;
+  const ex = window._st.explain;
+  const cls = {buy_now:'hold', wait:'sell_due', set_budget:'sell_due', revisit_debt:'sell_due', stand_down:'sell_now', complete:'complete'}[rec.action]||rec.action;
+  box.innerHTML=`<div class="st-rec ${escapeHtml(cls)}">
+    <div class="act">${ST_ACTION[rec.action]||escapeHtml(rec.action)}</div>
+    <div>${escapeHtml(rec.reason)}</div>
+    ${rec.data_note?`<div class="pf-meta" style="margin-top:4px">⚠️ ${escapeHtml(rec.data_note)}</div>`:''}
+    ${list?`<div style="margin-top:8px;font-size:13px">${list}</div>`:''}
+    ${held?`<div class="pf-meta" style="margin-top:6px">Held back by wash-sale windows: ${held}</div>`:''}
+    ${rec.next_trigger?`<div class="pf-meta" style="margin-top:6px">Next: ${escapeHtml(rec.next_trigger.text)}</div>`:''}
+    <div class="pf-meta" style="margin-top:6px">Rule: ${escapeHtml(rec.rule)} · deterministic — the same inputs always give the same answer.</div>
+    ${market}
+    ${d.fairlead_stance?`<div style="margin-top:10px;font-size:13px"><b>Fairlead:</b> ${escapeHtml(d.fairlead_stance)}</div>`:''}
+    <div style="margin-top:10px"><button class="ghost" onclick="stratExplain()">💬 Explain in plain English</button>
+      <span id="st-explain">${ex?(ex.error?`<span class="err">${escapeHtml(ex.error)}</span>`:`<div class="card-explain" style="margin-top:8px">${escapeHtml(ex.text)}<div class="pf-meta" style="margin-top:6px">AI-generated (${escapeHtml(ex.provider||'')}) — it explains the rule result above and does not change it.</div></div>`):''}</span></div>
+  </div>`;
+}
+function stratRenderBuySettings(){
+  const box=$('#st-settings'); const v=window._st.view; if(!box||!v) return; const t=v.plan.triggers||{};
+  const f=(id,label,val,type='number')=>`<div class="fld"><label>${label}</label><input type="${type}" ${type==='number'?'step="any"':''} id="st-t-${id}" value="${escAttr(val==null?'':val)}"></div>`;
+  box.innerHTML=`<div class="st-card"><div class="row2">
+      ${f('b2','Tranche 2 when S&P 500 ≤',t.buy2_spx_at_or_below)}${f('b3','Tranche 3 when S&P 500 ≤',t.buy3_spx_at_or_below)}
+      ${f('r3','…or Tranche 3 when daily RSI ≤',t.buy3_rsi_at_or_below)}${f('sb','Stop buying: daily close below',t.stop_buying_daily_close_below)}
+      ${f('rv','Revisit debt plan on (YYYY-MM-DD)',t.revisit_debt_on,'text')}
+    </div>
+    ${v.plan.notes?`<div class="pf-meta" style="white-space:pre-wrap;margin:8px 0">${escapeHtml(v.plan.notes)}</div>`:''}
+    <div class="fld"><label>Fairlead stance (shown on the recommendation)</label><textarea id="st-t-fl" maxlength="2000">${escapeHtml(v.plan.fairlead_stance||'')}</textarea></div>
+    <div class="inline"><button class="cta-sm primary" style="flex:0 0 auto;padding:8px 18px" onclick="stratSaveBuySettings()">Save</button><span class="err" id="st-t-err"></span></div></div>`;
+}
+async function stratSaveBuySettings(){
+  const g=id=>{ const x=$('#st-t-'+id).value.trim(); return x===''?null:x; };
+  const triggers={buy2_spx_at_or_below:g('b2'),buy3_spx_at_or_below:g('b3'),buy3_rsi_at_or_below:g('r3'),
+    stop_buying_daily_close_below:g('sb'),revisit_debt_on:g('rv')};
+  const r=await fetch('/api/strategy/plans/'+window._st.id,{method:'PATCH',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({triggers,fairlead_stance:$('#st-t-fl').value})});
+  const d=await r.json(); if(!r.ok){ $('#st-t-err').textContent=d.error||'Failed'; return; }
+  window._st.rec=null; stratLoad(true);
+}
+
+// ── summary header ───────────────────────────────────────────────────────────
+function stratRenderSummary(){
+  const box=$('#st-summary'); const v=window._st.view; if(!box||!v) return; const p=v.progress;
+  const bar=(a,b)=>`<div class="st-bar ${b>0&&a>=b-0.5?'ok':''}"><i style="width:${stPct(a,b).toFixed(1)}%"></i></div>`;
+  const margins=Object.entries(p.margin).map(([a,m])=>`<div style="margin-top:8px"><div class="st-row"><span>${escapeHtml(a)}</span><span>${stMoney(m.remaining)} left</span></div>
+      ${bar(m.paid,m.start)}<div class="st-row"><span>${m.confirmed_zero?'✅ confirmed $0':escapeHtml(m.source)}</span><span>of ${stMoney(m.start)}</span></div></div>`).join('');
+  const steps=Object.entries(p.steps).map(([k,s])=>`<div style="margin-top:8px"><div class="st-row"><span>${escapeHtml(s.label)}</span><span>${s.done}/${s.items} items</span></div>${bar(s.done_value,s.planned_value)}</div>`).join('');
+  const dl=(v.plan.triggers||{}).deadline; const days=dl?Math.ceil((new Date(dl+'T00:00:00')-new Date())/86400000):null;
+  box.innerHTML=`<div class="st-grid">
+    <div class="st-card"><h4>Margin</h4><div class="big">${stMoney(p.margin_total.remaining)} <span class="pf-meta">left of ${stMoney(p.margin_total.start)}</span></div>${margins}</div>
+    <div class="st-card"><h4>Plan progress</h4><div class="big">${p.pct_done.toFixed(0)}% <span class="pf-meta">of planned value sold</span></div>${steps}
+      ${days!=null?`<div class="pf-meta" style="margin-top:8px">Deadline ${escapeHtml(dl)} · ${days>=0?days+' days left':'passed'}</div>`:''}</div>
+    <div class="st-card"><h4>Cash waterfall</h4>
+      <div class="st-row"><span>Sale proceeds logged</span><b>${stMoney(p.proceeds)}</b></div>
+      <div class="st-row"><span>Margin repaid</span><b>${stMoney(p.margin_total.paid)}</b></div>
+      <div class="st-row"><span>Withdrawn</span><b>${stMoney(p.withdrawn)}</b></div>
+      <div style="margin-top:8px"><div class="st-row"><span>Credit cards</span><span>${stMoney(p.cards.paid)} / ${stMoney(p.cards.target)}</span></div>${bar(p.cards.paid,p.cards.target)}</div>
+      <div><div class="st-row"><span>Cash reserve</span><span>${stMoney(p.reserve.funded)} / ${stMoney(p.reserve.target)}</span></div>${bar(p.reserve.funded,p.reserve.target)}</div>
+      <div><div class="st-row"><span>Tax set-aside</span><span>${stMoney(p.tax.funded)} / ${stMoney(p.tax.target)}</span></div>${bar(p.tax.funded,p.tax.target)}</div>
+      ${p.paycheck_contribution?`<div class="pf-meta" style="margin-top:6px">Plan assumes ≈ ${stMoney(p.paycheck_contribution)} of the tax comes from paychecks.</div>`:''}</div>
+  </div>`;
+}
+
+// ── sell list ────────────────────────────────────────────────────────────────
+function stratRenderFilters(){
+  const box=$('#st-filters'); if(!box) return; const f=window._st.filt;
+  const opt=(vals,cur,labels)=>vals.map(v=>`<option value="${escAttr(v)}" ${v===cur?'selected':''}>${escapeHtml(labels?labels[v]||v:v)}</option>`).join('');
+  box.innerHTML=`<select onchange="window._st.filt.step=this.value;stratRenderItems()"><option value="">All steps</option>${opt(Object.keys(ST_STEP),f.step,ST_STEP)}</select>
+    <select onchange="window._st.filt.account=this.value;stratRenderItems()"><option value="">All accounts</option>${opt(stAccounts(),f.account)}</select>
+    <select onchange="window._st.filt.status=this.value;stratRenderItems()">${opt(['open','done','all'],f.status,{open:'To sell',done:'Done',all:'All'})}</select>`;
+}
+function stratRenderItems(){
+  if(stIsBuy()) return stratRenderBuyItems();
+  const box=$('#st-items'); const v=window._st.view; if(!box||!v) return; const f=window._st.filt; const px=window._st.prices||{};
+  const q=window._st.colq; const has=(x,s)=>!s||String(x||'').toLowerCase().includes(s.trim().toLowerCase());
+  const rows=v.items.filter(i=>(!f.step||i.step===f.step)&&(!f.account||i.account===f.account)&&
+      (f.status==='all'||(f.status==='open'?(i.status==='pending'||i.status==='partial'):(i.status==='done'||i.status==='skipped')))&&
+      has(i.symbol,q.symbol)&&has(i.status+(i.oversold?' over plan':''),q.status)&&has(((window._st.scores||{})[i.symbol]||{}).status,q.rating));
+  const colq=Object.values(q).some(x=>x.trim());
+  if(!rows.length&&!colq){ box.innerHTML='<div class="pf-meta" style="padding:14px">Nothing here for these filters.</div>'; return; }
+  // Re-rendering replaces the column search boxes, so keep focus and caret in the one being typed in.
+  const ae=document.activeElement; const foc=ae&&ae.dataset&&ae.dataset.colq?[ae.dataset.colq,ae.selectionStart]:null;
+  const qin=(k,ph)=>`<input data-colq="${k}" placeholder="${ph}" value="${escAttr(q[k])}" oninput="window._st.colq.${k}=this.value;stratRenderItems()"
+    style="width:100%;min-width:60px;box-sizing:border-box;background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:3px 6px;font-size:12px;font-weight:400;text-transform:none;letter-spacing:0">`;
+  let tot=0;
+  const body=rows.map(i=>{ const p=px[i.symbol]; const live=p?p.price*i.remaining_shares:null; if(live) tot+=live;
+    return `<tr class="row"><td>${escapeHtml(ST_STEP[i.step]||i.step)}</td><td>${escapeHtml(i.account)}</td><td class="tick">${escapeHtml(i.symbol)}${i.full_exit?'':' <span class="pf-meta">partial</span>'}</td>
+      <td style="white-space:nowrap">${stRating(i.symbol)}</td>
+      <td class="num">${stSh(i.planned_shares)}</td><td class="num">${stSh(i.sold_shares)}</td><td class="num">${stSh(i.remaining_shares)}</td>
+      <td><span class="st-pill ${escAttr(i.status)}">${escapeHtml(i.status)}</span>${i.oversold?' <span class="st-pill warn">over plan</span>':''}</td>
+      <td class="num">${stMoney(i.planned_value)}</td><td class="num">${p?'$'+stN(p.price,2):'—'}${p&&p.source==='snapshot'?'<span class="pf-meta"> snap</span>':''}</td>
+      <td class="num">${stMoney(live)}</td><td class="num ${i.est_gain<0?'neg':''}">${stMoney(i.est_gain)}</td>
+      <td class="st-act" style="white-space:nowrap"><button class="ex-btn" onclick="stratExplainStock('${jsStr(i.symbol)}')">Explain →</button>
+        ${i.status==='done'?'':`<button class="ex-btn" onclick="stratSaleModal(${i.id})">Log sale</button>`}
+        ${i.status==='pending'?`<button class="ex-btn" title="Skip this item" onclick="stratItemStatus(${i.id},'skipped')">Skip</button>`:''}
+        ${i.status==='skipped'?`<button class="ex-btn" onclick="stratItemStatus(${i.id},'pending')">Unskip</button>`:''}</td></tr>`; }).join('');
+  box.innerHTML=`<table><thead><tr><th>Step</th><th>Account</th><th>Symbol</th><th title="Live engine rating: BUY ≥ 75 · HOLD 50–74 · SELL &lt; 50">Rating</th><th class="num">Planned</th><th class="num">Sold</th><th class="num">Remaining</th><th>Status</th>
+    <th class="num">Value 9/30</th><th class="num">Price</th><th class="num">Value left</th><th class="num">Est. gain 9/30</th><th class="st-act"></th></tr>
+    <tr><th></th><th></th><th>${qin('symbol','Search…')}</th><th>${qin('rating','BUY / HOLD / SELL')}</th><th></th><th></th><th></th><th>${qin('status','pending, done…')}</th><th></th><th></th><th></th><th></th><th class="st-act"></th></tr></thead>
+    <tbody>${body||'<tr><td colspan="13" class="pf-meta" style="padding:14px">No rows match the column search.</td></tr>'}</tbody>
+    <tfoot><tr><td colspan="10" class="pf-meta">${rows.length} item(s)</td><td class="num"><b>${stMoney(tot)}</b></td><td colspan="2"></td></tr></tfoot></table>`;
+  if(foc){ const el=box.querySelector(`[data-colq="${foc[0]}"]`); if(el){ el.focus(); el.setSelectionRange(foc[1],foc[1]); } }
+}
+async function stratItemStatus(id,status){
+  const r=await fetch(`/api/strategy/plans/${window._st.id}/items/${id}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status})});
+  const d=await r.json(); if(!r.ok){ alert(d.error||'Failed'); return; } stratLoad(true);
+}
+
+// ── log / edit sale ──────────────────────────────────────────────────────────
+function stratCloseModal(){ $('#strat-modal').classList.add('hidden'); }
+// A new sale can be logged as several fills (each row becomes its own sale); an edit is always one row.
+function stratSaleModal(itemId, saleId){
+  const v=window._st.view; const sale=saleId?v.sales.find(s=>s.id===saleId):null;
+  const it=v.items.find(i=>i.id===(sale?sale.item_id:itemId)); const px=(window._st.prices||{})[(it||sale||{}).symbol];
+  const sh = sale?sale.shares:(it?it.remaining_shares:''); const pr = sale?sale.price:(px?px.price.toFixed(2):'');
+  window._st.fillCtx={it};
+  $('#strat-modal-card').innerHTML=`<h2>${sale?(stIsBuy()?'Edit buy':'Edit sale'):'Log a sale'}</h2>
+    <div class="pf-meta">${escapeHtml((it||sale).account)} · <b>${escapeHtml((it||sale).symbol)}</b>${it?` · ${escapeHtml(ST_STEP[it.step]||it.step)} · ${stSh(it.remaining_shares)} remaining of ${stSh(it.planned_shares)}`:''}</div>
+    <div id="st-fills" style="margin-top:14px"></div>
+    ${sale?'':`<button class="ghost" style="margin-top:4px" onclick="stratAddFill()">+ Add another fill</button>`}
+    <div class="pf-meta" id="st-f-calc" style="margin-top:8px"></div>
+    <div class="err" id="st-f-err"></div>
+    <div class="inline" style="margin-top:14px;justify-content:flex-end"><button class="ghost" onclick="stratCloseModal()">Cancel</button>
+      <button class="cta-sm primary" id="st-f-save" style="flex:0 0 auto;padding:8px 18px" onclick="stratSaveSale(${it?it.id:'null'},${sale?sale.id:'null'})">${sale?'Save':'Log sale'}</button></div>`;
+  stratAddFill(sh, pr, sale?sale.trade_date:stToday(), !!sale);
+  $('#strat-modal').classList.remove('hidden');
+}
+function stratFillRows(){ return [...document.querySelectorAll('#st-fills .st-fill')]; }
+function stratAddFill(sh, pr, dt, single){
+  const box=$('#st-fills'); const rows=stratFillRows(); const last=rows[rows.length-1];
+  if(last && sh===undefined){   // a new fill defaults to what's left of the plan, at the last fill's price and date
+    const it=window._st.fillCtx.it; const used=rows.reduce((a,r)=>a+(num(r.querySelector('.st-f-sh').value)||0),0);
+    sh=it?Math.max(0,+(it.remaining_shares-used).toFixed(6))||'':''; pr=last.querySelector('.st-f-px').value; dt=last.querySelector('.st-f-dt').value;
+  }
+  const row=document.createElement('div'); row.className='row2 st-fill'; row.style.alignItems='flex-end'; row.style.marginBottom='8px';
+  row.innerHTML=`<div class="fld"><label>Shares sold</label><input type="number" step="any" min="0" class="st-f-sh" value="${escAttr(sh??'')}"></div>
+    <div class="fld"><label>Price per share</label><input type="number" step="any" min="0" class="st-f-px" value="${escAttr(pr??'')}"></div>
+    <div class="fld"><label>Trade date</label><input type="text" class="st-f-dt" value="${escAttr(dt||stToday())}" placeholder="YYYY-MM-DD"></div>
+    ${single?'':`<button class="ghost st-f-rm" title="Remove this fill" style="flex:0 0 auto;min-width:0;padding:8px 12px">✕</button>`}
+    <div class="pf-meta st-f-left" style="flex-basis:100%;margin-top:-4px"></div>`;
+  box.appendChild(row);
+  const rm=row.querySelector('.st-f-rm'); if(rm) rm.onclick=()=>{ row.remove(); stratFillCalc(); };
+  row.querySelectorAll('input').forEach(i=>i.oninput=stratFillCalc);
+  stratFillCalc();
+}
+function stratFillCalc(){
+  const it=window._st.fillCtx.it; const rows=stratFillRows();
+  rows.forEach(r=>{ const b=r.querySelector('.st-f-rm'); if(b) b.style.visibility=rows.length>1?'visible':'hidden'; });
+  // With more than one fill, each row shows what the plan item has left after it (running total, top to bottom).
+  let left=it?it.remaining_shares:null;
+  rows.forEach(r=>{ const el=r.querySelector('.st-f-left'); if(!el) return;
+    if(left==null||rows.length<2||!$('#st-f-save')||$('#st-f-save').textContent==='Save'){ el.textContent=''; return; }
+    left-=num(r.querySelector('.st-f-sh').value)||0;
+    el.textContent=left<-1e-6?`${stSh(-left)} shares over the plan after this fill`:`${stSh(Math.max(0,left))} shares left after this fill`;
+    el.style.color=left<-1e-6?'var(--sell)':''; });
+  let shares=0, proceeds=0, gain=0, ok=0;
+  rows.forEach(r=>{ const s=num(r.querySelector('.st-f-sh').value), p=num(r.querySelector('.st-f-px').value);
+    if(s&&p){ ok++; shares+=s; proceeds+=s*p; if(it&&it.cost_per_share!=null) gain+=(p-it.cost_per_share)*s; } });
+  let t=ok?(rows.length>1?`${ok} fill(s) · ${stSh(shares)} shares · avg $${stN(proceeds/shares,2)} · `:'')+'Proceeds ≈ '+stMoney(proceeds):'';
+  if(ok&&it&&it.cost_per_share!=null) t+=` · est. gain ${stMoney(gain)} (vs 9/30 cost basis)`;
+  $('#st-f-calc').textContent=t;
+  const btn=$('#st-f-save'); if(btn&&btn.textContent!=='Save') btn.textContent=rows.length>1?`Log ${rows.length} sales`:'Log sale';
+}
+async function stratSaveSale(itemId, saleId){
+  const v=window._st.view; const it=itemId?v.items.find(i=>i.id===itemId):null; const err=$('#st-f-err'); err.textContent='';
+  const fills=stratFillRows().map((r,n)=>({n:n+1, row:r, shares:num(r.querySelector('.st-f-sh').value), price:num(r.querySelector('.st-f-px').value), trade_date:r.querySelector('.st-f-dt').value.trim()}));
+  const bad=fills.filter(f=>!(f.shares>0)||!(f.price>0)||!/^\d{4}-\d{2}-\d{2}$/.test(f.trade_date));
+  if(bad.length){ err.textContent=(fills.length>1?`Fill ${bad.map(f=>f.n).join(', ')}: `:'')+'shares and price must be above 0 and the date YYYY-MM-DD.'; return; }
+  const total=fills.reduce((a,f)=>a+f.shares,0);
+  if(it && !saleId && total>it.remaining_shares+1e-6 &&
+     !confirm(`That's more than the ${stSh(it.remaining_shares)} shares left in the plan for ${it.symbol}`+
+              (v.keeps.some(k=>k.account===it.account&&k.symbol===it.symbol)?' — it would eat into your keep shares.':'.')+' Log it anyway?')) return;
+  const btn=$('#st-f-save'); btn.disabled=true;
+  if(saleId){ const f=fills[0];
+    const r=await fetch(`/api/strategy/sales/${saleId}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({shares:f.shares,price:f.price,trade_date:f.trade_date})});
+    const d=await r.json(); btn.disabled=false; if(!r.ok){ err.textContent=d.error||'Failed'; return; }
+  } else {
+    // Fills post one at a time; a logged fill is removed from the form so a retry never logs it twice.
+    const fails=[];
+    for(const f of fills){
+      const r=await fetch(`/api/strategy/plans/${window._st.id}/sales`,{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({item_id:itemId,shares:f.shares,price:f.price,trade_date:f.trade_date})});
+      if(r.ok) f.row.remove(); else { const d=await r.json().catch(()=>({})); fails.push(`Fill ${f.n}: ${d.error||'failed'}`); }
+    }
+    btn.disabled=false;
+    if(fails.length){ stratFillCalc(); err.textContent=(fills.length>fails.length?`${fills.length-fails.length} logged. `:'')+'Not logged — '+fails.join('; '); window._st.rec=null; stratLoad(true); return; }
+  }
+  stratCloseModal(); window._st.rec=null; stratLoad(true);
+}
+async function stratDeleteSale(id){
+  if(!confirm('Delete this sale? (It stays in the audit log.)')) return;
+  const r=await fetch('/api/strategy/sales/'+id,{method:'DELETE'}); const d=await r.json();
+  if(!r.ok){ alert(d.error||'Failed'); return; } stratLoad(true);
+}
+function stratSaleStep(s){ const it=s.item_id?window._st.view.items.find(i=>i.id===s.item_id):null; return it?it.step:''; }
+function stratRenderSaleFilters(){
+  const box=$('#st-sfilters'); const v=window._st.view; if(!box||!v) return; const f=window._st.sfilt;
+  const live=v.sales.filter(s=>!s.deleted_at);
+  const opt=(vals,cur,labels)=>vals.map(x=>`<option value="${escAttr(x)}" ${x===cur?'selected':''}>${escapeHtml(labels?labels[x]||x:x)}</option>`).join('');
+  box.innerHTML=`<select onchange="window._st.sfilt.step=this.value;stratRenderSales()"><option value="">All steps</option>${opt(Object.keys(ST_STEP),f.step,ST_STEP)}<option value="-" ${f.step==='-'?'selected':''}>Not in plan</option></select>
+    <select onchange="window._st.sfilt.account=this.value;stratRenderSales()"><option value="">All accounts</option>${opt([...new Set(live.map(s=>s.account))].sort(),f.account)}</select>
+    <select onchange="window._st.sfilt.symbol=this.value;stratRenderSales()"><option value="">All symbols</option>${opt([...new Set(live.map(s=>s.symbol))].sort(),f.symbol)}</select>`;
+}
+function stratRenderSales(){
+  const box=$('#st-sales'); const v=window._st.view; if(!box||!v) return; const f=window._st.sfilt;
+  const all=v.sales.filter(s=>!s.deleted_at);
+  if(!all.length){ box.innerHTML='<div class="pf-meta" style="padding:14px">No sales logged yet.</div>'; return; }
+  const rows=all.filter(s=>{ const st=stratSaleStep(s);
+    return (!f.step||(f.step==='-'?!st:st===f.step))&&(!f.account||s.account===f.account)&&(!f.symbol||s.symbol===f.symbol); }).reverse();
+  if(!rows.length){ box.innerHTML='<div class="pf-meta" style="padding:14px">No sales for these filters.</div>'; return; }
+  let proceeds=0, gain=0, gainN=0;
+  rows.forEach(s=>{ proceeds+=s.proceeds||0; if(s.est_realized_gain!=null){ gain+=s.est_realized_gain; gainN++; } });
+  // Per-step subtotals, so a mixed list still shows how much each step has raised.
+  const bySt={}; rows.forEach(s=>{ const k=stratSaleStep(s)||'-'; bySt[k]=(bySt[k]||0)+(s.proceeds||0); });
+  const sub=Object.keys(bySt).length>1?Object.entries(bySt).map(([k,x])=>`${escapeHtml(k==='-'?'Not in plan':ST_STEP[k]||k)} ${stMoney(x)}`).join(' · '):'';
+  box.innerHTML=`<table><thead><tr><th>Date</th><th>Step</th><th>Account</th><th>Symbol</th><th class="num">Shares</th><th class="num">Price</th><th class="num">Proceeds</th><th class="num">Est. gain</th><th>Source</th><th class="st-act"></th></tr></thead><tbody>`+
+    rows.map(s=>{ const st=stratSaleStep(s); return `<tr class="row"><td>${escapeHtml(s.trade_date)}</td><td>${st?escapeHtml(ST_STEP[st]||st):'<span class="pf-meta">not in plan</span>'}</td><td>${escapeHtml(s.account)}</td><td class="tick">${escapeHtml(s.symbol)}</td><td class="num">${stSh(s.shares)}</td>
+      <td class="num">$${stN(s.price,2)}</td><td class="num">${stMoney(s.proceeds)}</td><td class="num ${s.est_realized_gain<0?'neg':''}">${stMoney(s.est_realized_gain)}</td>
+      <td>${escapeHtml(s.source)}</td><td class="st-act" style="white-space:nowrap"><button class="ex-btn" onclick="stratSaleModal(null,${s.id})">Edit</button> <button class="ex-btn" onclick="stratDeleteSale(${s.id})">Delete</button></td></tr>`; }).join('')+
+    `</tbody><tfoot><tr><td colspan="6" class="pf-meta">${rows.length} sale(s)${rows.length<all.length?` of ${all.length}`:''}${sub?' · '+sub:''}</td>
+      <td class="num"><b>${stMoney(proceeds)}</b></td><td class="num ${gain<0?'neg':''}"><b>${gainN?stMoney(gain):'—'}</b></td><td colspan="2"></td></tr></tfoot></table>`;
+}
+
+// ── keep list ────────────────────────────────────────────────────────────────
+function stratRenderKeeps(){
+  const box=$('#st-keeps'); const v=window._st.view; if(!box||!v) return; const px=window._st.prices||{};
+  if(!v.keeps.length){ box.innerHTML='<div class="pf-meta" style="padding:14px">No keep list in this plan.</div>'; return; }
+  let tot=0;
+  const body=v.keeps.map(k=>{ const p=px[k.symbol]; const price=p?p.price:k.price; const val=(k.current_shares!=null&&price)?k.current_shares*price:null; if(val) tot+=val;
+    return `<tr class="row"><td>${escapeHtml(k.account)}</td><td class="tick">${escapeHtml(k.symbol)}</td><td style="white-space:nowrap">${stRating(k.symbol)}</td><td class="num">${stSh(k.keep_shares)}</td>
+      <td class="num">${k.current_shares==null?'—':stSh(k.current_shares)}</td><td class="num">${price?'$'+stN(price,2):'—'}</td><td class="num">${stMoney(val)}</td>
+      <td>${k.flag?`<span class="st-pill warn">${escapeHtml(k.flag)}</span>`:(k.current_shares==null?'<span class="pf-meta">no snapshot</span>':'<span class="st-pill done">ok</span>')}</td>
+      <td class="pf-meta">${escapeHtml((k.snapshot_at||'').slice(0,10))}</td>
+      <td class="st-act"><button class="ex-btn" onclick="stratExplainStock('${jsStr(k.symbol)}')">Explain →</button></td></tr>`; }).join('');
+  box.innerHTML=`<table><thead><tr><th>Account</th><th>Symbol</th><th title="Live engine rating: BUY ≥ 75 · HOLD 50–74 · SELL &lt; 50">Rating</th><th class="num">Keep</th><th class="num">Now (snapshot)</th><th class="num">Price</th><th class="num">Value</th><th>Check</th><th>Snapshot</th><th class="st-act"></th></tr></thead>
+    <tbody>${body}</tbody><tfoot><tr><td colspan="6" class="pf-meta">${v.keeps.length} position(s)</td><td class="num"><b>${stMoney(tot)}</b></td><td colspan="3"></td></tr></tfoot></table>`;
+}
+
+// ── snapshot diff ────────────────────────────────────────────────────────────
+async function stratDiff(){
+  const box=$('#st-diff'); box.innerHTML='<div class="spin">Comparing snapshots…</div>';
+  try{ const r=await fetch('/api/strategy/plans/'+window._st.id+'/snapshot-diff'); const d=await r.json();
+    if(!r.ok) throw new Error(d.error||'Failed'); window._st.diff=d;
+  }catch(e){ window._st.diff={error:e.message}; }
+  stratRenderDiff();
+}
+function stratRenderDiff(){
+  const box=$('#st-diff'); const d=window._st.diff; if(!box||!d) return;
+  if(d.error){ box.innerHTML='<div class="err">'+escapeHtml(d.error)+'</div>'; return; }
+  const notes=(d.notes||[]).map(n=>`<div class="pf-meta">• ${escapeHtml(n)}</div>`).join('');
+  if(!d.proposals.length){ box.innerHTML=notes+'<div class="pf-meta" style="margin-top:6px">No new sales detected in the latest snapshots.</div>'; return; }
+  box.innerHTML=notes+`<div class="st-tbl" style="margin-top:8px"><table><thead><tr><th><input type="checkbox" checked onchange="document.querySelectorAll('.st-dp').forEach(c=>c.checked=this.checked)"></th>
+    <th>Account</th><th>Symbol</th><th>Step</th><th class="num">Shares</th><th class="num">Price</th><th>Snapshot</th></tr></thead><tbody>`+
+    d.proposals.map((p,n)=>`<tr class="row"><td><input type="checkbox" class="st-dp" data-n="${n}" checked></td><td>${escapeHtml(p.account)}</td><td class="tick">${escapeHtml(p.symbol)}</td>
+      <td>${escapeHtml(ST_STEP[p.step]||p.step)}</td><td class="num">${stSh(p.shares)}</td>
+      <td class="num"><input type="number" step="any" id="st-dp-px-${n}" value="${escAttr(p.price_hint!=null?Number(p.price_hint).toFixed(2):'')}" style="width:96px;background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:4px"></td>
+      <td class="pf-meta">${escapeHtml((p.snapshot_at||'').slice(0,10))}</td></tr>`).join('')+
+    `</tbody></table></div><div class="pf-meta" style="margin-top:6px">The price defaults to the snapshot price — change it to your actual fill before confirming.</div>
+    <button class="cta-sm primary" style="margin-top:8px;flex:0 0 auto;padding:8px 18px" onclick="stratApplyDiff()">Log selected sales</button>`;
+}
+async function stratApplyDiff(){
+  const d=window._st.diff; const picks=[...document.querySelectorAll('.st-dp')].filter(c=>c.checked).map(c=>+c.dataset.n);
+  if(!picks.length) return;
+  let fails=[];
+  for(const n of picks){ const p=d.proposals[n]; const price=num($('#st-dp-px-'+n).value);
+    if(!price){ fails.push(p.symbol+': missing price'); continue; }
+    const r=await fetch(`/api/strategy/plans/${window._st.id}/sales`,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({item_id:p.item_id,shares:p.shares,price,trade_date:(p.snapshot_at||stToday()).slice(0,10),source:'snapshot'})});
+    if(!r.ok){ const e=await r.json(); fails.push(p.symbol+': '+(e.error||'failed')); } }
+  if(fails.length) alert('Some sales were not logged:\n'+fails.join('\n'));
+  window._st.diff=null; window._st.rec=null; stratLoad(true);
+}
+
+// ── wash-sale watch ──────────────────────────────────────────────────────────
+function stratRenderWash(){
+  const box=$('#st-wash'); const v=window._st.view; if(!box||!v) return;
+  const rows=(v.wash_watch||[]).slice().sort((a,b)=>(b.window_ends>a.window_ends)?1:-1);
+  if(!rows.length){ box.innerHTML='<div class="pf-meta" style="padding:14px">No sales at a loss logged yet.</div>'; return; }
+  box.innerHTML=`<table><thead><tr><th>Symbol</th><th>Sold in</th><th>Sold on</th><th>No buy-back until</th><th class="num">Est. loss</th><th>Check</th></tr></thead><tbody>`+
+    rows.map(w=>`<tr class="row"><td class="tick">${escapeHtml(w.symbol)}</td><td>${escapeHtml(w.account)}</td><td>${escapeHtml(w.trade_date)}</td>
+      <td>${escapeHtml(w.window_ends)} ${w.active?'<span class="st-pill warn">active</span>':'<span class="st-pill">ended</span>'}</td>
+      <td class="num neg">${stMoney(w.est_loss)}</td>
+      <td>${w.possible_buyback.length?w.possible_buyback.map(f=>`<span class="st-pill warn">possible buy-back: ${escapeHtml(f.account)} holds ${stSh(f.shares)} (plan allows ${stSh(f.allowed)})</span>`).join(' '):'<span class="st-pill done">ok</span>'}</td></tr>`).join('')+'</tbody></table>';
+}
+
+// ── cash & tax tracker ───────────────────────────────────────────────────────
+function stratRenderCash(){
+  const box=$('#st-cash'); const v=window._st.view; if(!box||!v) return;
+  const accts=stAccounts(); const live=v.cash.filter(c=>!c.deleted_at).slice().reverse();
+  const opts=Object.entries(ST_CASH).map(([k,l])=>`<option value="${k}">${escapeHtml(l)}</option>`).join('');
+  box.innerHTML=`<div class="st-card"><div class="row2">
+      <div class="fld"><label>Type</label><select id="st-c-kind">${opts}</select></div>
+      <div class="fld"><label>Account</label><select id="st-c-acct"><option value="">—</option>${accts.map(a=>`<option>${escapeHtml(a)}</option>`).join('')}</select></div>
+      <div class="fld"><label>Amount ($)</label><input type="number" step="any" min="0" id="st-c-amt"></div>
+      <div class="fld"><label>Date</label><input type="text" id="st-c-dt" value="${stToday()}" placeholder="YYYY-MM-DD"></div>
+    </div>
+    <div class="fld"><label>Note (optional)</label><input type="text" id="st-c-note" maxlength="300"></div>
+    <div class="inline"><button class="cta-sm primary" style="flex:0 0 auto;padding:8px 18px" onclick="stratAddCash()">Add entry</button>
+      <span class="pf-meta">Log a margin balance of 0 once your broker shows margin paid off — that unlocks the next step.</span></div>
+    <div class="err" id="st-c-err"></div></div>
+    ${live.length?`<div class="st-tbl" style="margin-top:10px"><table><thead><tr><th>Date</th><th>Type</th><th>Account</th><th class="num">Amount</th><th>Note</th><th></th></tr></thead><tbody>`+
+      live.map(c=>`<tr class="row"><td>${escapeHtml(c.date)}</td><td>${escapeHtml(ST_CASH[c.kind]||c.kind)}</td><td>${escapeHtml(c.account||'—')}</td>
+        <td class="num">${stMoney(c.amount)}</td><td>${escapeHtml(c.note||'')}</td><td><button class="ex-btn" onclick="stratDeleteCash(${c.id})">Delete</button></td></tr>`).join('')+'</tbody></table></div>':''}`;
+}
+async function stratAddCash(){
+  const body={kind:$('#st-c-kind').value, account:$('#st-c-acct').value||null, amount:$('#st-c-amt').value, date:$('#st-c-dt').value.trim(), note:$('#st-c-note').value};
+  const r=await fetch(`/api/strategy/plans/${window._st.id}/cash`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const d=await r.json(); if(!r.ok){ $('#st-c-err').textContent=d.error||'Failed'; return; }
+  window._st.rec=null; stratLoad(true);
+}
+async function stratDeleteCash(id){
+  if(!confirm('Delete this entry?')) return;
+  const r=await fetch(`/api/strategy/plans/${window._st.id}/cash/${id}`,{method:'DELETE'}); const d=await r.json();
+  if(!r.ok){ alert(d.error||'Failed'); return; } stratLoad(true);
+}
+
+// ── triggers, Fairlead stance, audit ─────────────────────────────────────────
+function stratRenderSettings(){
+  const box=$('#st-settings'); const v=window._st.view; if(!box||!v) return; const t=v.plan.triggers||{};
+  const f=(id,label,val,type='number')=>`<div class="fld"><label>${label}</label><input type="${type}" ${type==='number'?'step="any"':''} id="st-t-${id}" value="${escAttr(val==null?'':val)}"></div>`;
+  box.innerHTML=`<div class="st-card"><div class="row2">
+      ${f('t2','Step 2 when S&P 500 ≥',t.t2_spx_at_or_above)}${f('t3','Step 3 when S&P 500 ≥',t.t3_spx_at_or_above)}
+      ${f('sd','Sell all: daily close below',t.sell_all_daily_close_below)}${f('sw','Sell all: weekly close below',t.sell_all_weekly_close_below)}
+      ${f('ma','Accelerate below N-day average (0 = off)',t.accelerate_below_daily_ma)}${f('dl','Deadline (YYYY-MM-DD)',t.deadline,'text')}
+    </div>
+    <div class="fld"><label>Fairlead stance (shown on the recommendation)</label><textarea id="st-t-fl" maxlength="2000">${escapeHtml(v.plan.fairlead_stance||'')}</textarea></div>
+    <div class="inline"><button class="cta-sm primary" style="flex:0 0 auto;padding:8px 18px" onclick="stratSaveSettings()">Save</button><span class="err" id="st-t-err"></span></div></div>`;
+}
+async function stratSaveSettings(){
+  const g=id=>{ const x=$('#st-t-'+id).value.trim(); return x===''?null:x; };
+  const triggers={t2_spx_at_or_above:g('t2'),t3_spx_at_or_above:g('t3'),sell_all_daily_close_below:g('sd'),
+    sell_all_weekly_close_below:g('sw'),accelerate_below_daily_ma:g('ma'),deadline:g('dl')};
+  const r=await fetch('/api/strategy/plans/'+window._st.id,{method:'PATCH',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({triggers,fairlead_stance:$('#st-t-fl').value})});
+  const d=await r.json(); if(!r.ok){ $('#st-t-err').textContent=d.error||'Failed'; return; }
+  window._st.rec=null; stratLoad(true);
+}
+function stratRenderAudit(){
+  const box=$('#st-audit'); const v=window._st.view; if(!box||!v) return;
+  box.innerHTML=(v.audit||[]).map(a=>`<div class="pf-meta">${escapeHtml(a.created_at)} · ${escapeHtml(a.actor||'')} · <b>${escapeHtml(a.action)}</b> ${escapeHtml(JSON.stringify(a.detail||{}).slice(0,200))}</div>`).join('')||'<div class="pf-meta">No entries.</div>';
+}
+
+// ── import ───────────────────────────────────────────────────────────────────
+function stratImportModal(){
+  $('#strat-modal-card').innerHTML=`<h2>Import a strategy plan</h2>
+    <div class="pf-meta">Choose the plan JSON (e.g. strategy_seed_sep2026.json from your gitignored stock_portfolio folder) or paste it below.</div>
+    <div class="fld" style="margin-top:12px"><input type="file" accept=".json,application/json" id="st-i-file"></div>
+    <div class="fld"><textarea id="st-i-json" style="min-height:140px;font-family:ui-monospace,Menlo,monospace;font-size:12px" placeholder='{"name": "...", "items": [...]}'></textarea></div>
+    <label class="inline pf-meta"><input type="checkbox" id="st-i-rep"> Replace an existing plan with the same name (it's archived, its log is kept)</label>
+    <div class="err" id="st-i-err"></div>
+    <div class="inline" style="margin-top:14px;justify-content:flex-end"><button class="ghost" onclick="stratCloseModal()">Cancel</button>
+      <button class="cta-sm primary" style="flex:0 0 auto;padding:8px 18px" onclick="stratDoImport()">Import</button></div>`;
+  $('#st-i-file').onchange=async e=>{ const f=e.target.files[0]; if(f) $('#st-i-json').value=await f.text(); };
+  $('#strat-modal').classList.remove('hidden');
+}
+async function stratDoImport(){
+  let plan; try{ plan=JSON.parse($('#st-i-json').value); }catch(e){ $('#st-i-err').textContent='That is not valid JSON.'; return; }
+  const r=await fetch('/api/strategy/plans/import',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plan,replace:$('#st-i-rep').checked})});
+  const d=await r.json(); if(!r.ok){ $('#st-i-err').textContent=d.error||'Import failed'; return; }
+  stratCloseModal(); window._st.plans=null; await stratLoadPlans(); showStrategy(d.id);
+}
+
 function finToggleTree(){ const t=$('#fin-tree'); t.classList.toggle('hidden'); const c=$('#fin-caret'); if(c) c.textContent=t.classList.contains('hidden')?'▸':'▾'; }
 function finMoney(v){ return v==null?'—':(v<0?'-':'')+'$'+Math.abs(Math.round(v)).toLocaleString(); }
 function showFinance(page){
@@ -6335,12 +7360,12 @@ async function tdLoadLog(){
     pane.innerHTML='<div class="card">'+(rows.length?rows.map(x=>`<div class="pf-meta" style="padding:4px 0;border-bottom:1px solid var(--line)">${tdTime(x.ts)} — <b>${tdEsc(x.event)}</b> ${tdEsc(x.ticker||'')} ${x.scope?('scope='+tdEsc(x.scope)):''} ${x.recommendations!=null?(x.recommendations+' recs / '+ (x.rejected||0)+' filtered'):''} ${x.pl!=null?('P/L '+tdMoney(x.pl)):''}</div>`).join(''):'<span class="pf-meta">No decisions logged yet.</span>')+'</div>';
   }catch(e){ pane.innerHTML='<div class="card err">'+tdEsc(e)+'</div>'; }
 }
-const _VIEWS = ['analyze','detail','portfolio','etrade','schwab','ibkr','favorites','sp500','dow','trading','finance','history','agents','skills','users','settings'];
+const _VIEWS = ['analyze','detail','portfolio','etrade','schwab','ibkr','favorites','sp500','dow','trading','strategy','fairlead','finance','history','agents','skills','users','settings'];
 const _TITLES = {analyze:'Analyze', detail:'Stock Detail', portfolio:'Portfolio', etrade:'E*TRADE', schwab:'Charles Schwab', ibkr:'Interactive Brokers', favorites:'Favorites',
-                 sp500:'S&P 500', dow:'Dow Jones', trading:'Trading Desk', finance:'Financial Statements', history:'History', agents:'Agents', skills:'Skills Management', users:'User Management', settings:'Settings'};
+                 sp500:'S&P 500', dow:'Dow Jones', trading:'Trading Desk', strategy:'Strategy', fairlead:'Fairlead Strategies Analysis', finance:'Financial Statements', history:'History', agents:'Agents', skills:'Skills Management', users:'User Management', settings:'Settings'};
 function showTab(name, navId){
   // Admin-only views: block non-admins (belt & suspenders; backend also returns 403).
-  if(window._me && !window._isAdmin && (name==='etrade'||name==='schwab'||name==='ibkr'||name==='portfolio'||name==='users'||name==='finance')){
+  if(window._me && !window._isAdmin && (name==='etrade'||name==='schwab'||name==='ibkr'||name==='portfolio'||name==='users'||name==='finance'||name==='strategy'||name==='fairlead')){
     name='analyze'; navId='nav-dashboard';
   }
   _VIEWS.forEach(v => { const el=$('#view-'+v); if(el) el.classList.toggle('hidden', v!==name); });
@@ -6363,9 +7388,101 @@ function showTab(name, navId){
   if(name==='agents'){ loadAgents(); }
   if(name==='users'){ loadUsers(); }
   if(name==='skills'){ loadSkills(); }
+  if(name==='fairlead'){ flInit(); }
   if(name==='etrade'){ etradeLoad(); }
   if(name==='schwab'){ schwabLoad(); }
   if(name==='ibkr'){ ibkrLoad(); }
+}
+// ── Fairlead Strategies Analysis (admin-only; readings copied from Fairlead Technical Intelligence) ──
+window._fl = {run:null, group:'all', stance:'all', sort:'group', open:new Set()};
+const FL_GROUPS = {1:'Group 1 · Conviction + keeps', 2:'Group 2 · Engine BUY', 3:'Group 3 · Engine HOLD'};
+function flTrend(t){ const c = t==='Bullish'?'fl-bull':t==='Bearish'?'fl-bear':'fl-neu'; return `<span class="fl-b ${c}">${escapeHtml(t||'—')}</span>`; }
+function flStanceCls(s){ s=s||''; return /^Positive/.test(s)?'fl-pos':/^Hold/.test(s)||/^Neutral/.test(s)?'fl-hold':/^Caution/.test(s)?'fl-cau':/^Negative/.test(s)?'fl-neg':'fl-neu'; }
+const FL_RANK = s => /^Positive/.test(s)?0:/^Hold/.test(s)?1:/^Neutral/.test(s)?2:/^Caution/.test(s)?3:/^Negative/.test(s)?4:5;
+function flMoney(v){ return v==null?'—':'$'+Math.round(v).toLocaleString(); }
+function flPct(v){ return v==null?'—':`<span style="color:${v>=0?'#22c55e':'#ef4444'}">${v>0?'+':''}${v.toFixed(2)}%</span>`; }
+async function flInit(){
+  try{
+    const r = await fetch('/api/fairlead/runs'); const d = await r.json();
+    const runs = d.runs||[];
+    $('#fl-run').innerHTML = runs.map(x=>`<option value="${x.id}">${escapeHtml(x.title||('Run '+x.id))} — as of ${escapeHtml(x.as_of)} (${x.count})</option>`).join('');
+    if(!runs.length){ $('#fl-out').innerHTML='<div class="panel-card muted">No Fairlead run saved yet.</div>'; return; }
+    flLoad(runs[0].id);
+  }catch(e){ $('#fl-out').innerHTML='<div class="err">Failed to load: '+escapeHtml(String(e))+'</div>'; }
+}
+async function flLoad(id){
+  $('#fl-out').innerHTML='<div class="spin">Loading…</div>';
+  const r = await fetch('/api/fairlead?run_id='+encodeURIComponent(id)); const d = await r.json();
+  if(d.error){ $('#fl-out').innerHTML='<div class="err">'+escapeHtml(d.error)+'</div>'; return; }
+  window._fl.run = d; window._fl.open = new Set(); flRender();
+}
+function flSet(k,v){ window._fl[k]=v; flRender(); }
+function flToggle(t){ const o=window._fl.open; o.has(t)?o.delete(t):o.add(t); flRender(); }
+function flRows(){
+  const F=window._fl; let rows=(F.run.records||[]).slice();
+  if(F.group!=='all') rows=rows.filter(r=>String(r.group)===F.group);
+  if(F.stance!=='all') rows=rows.filter(r=>flStanceCls(r.stance)===F.stance);
+  const key={group:r=>[r.group, -(r.value||0)], stance:r=>[FL_RANK(r.stance||''), -(r.value||0)], value:r=>[-(r.value||0)],
+             ticker:r=>[r.ticker], engine:r=>[-(r.engine_score??-1)], day:r=>[r.day_pct??0]}[F.sort]||(r=>[r.ticker]);
+  rows.sort((a,b)=>{ const x=key(a), y=key(b); for(let i=0;i<x.length;i++){ if(x[i]<y[i]) return -1; if(x[i]>y[i]) return 1; } return 0; });
+  return rows;
+}
+function flDetail(r){
+  const L=r.levels||{}, sb=r.signal_board||{}, perf=r.performance||{};
+  const lv=[['50-day MA',L['50-day MA']],['200-day MA',L['200-day MA']],['52-week high',L['52-week high']],['52-week low',L['52-week low']]]
+    .filter(x=>x[1]).map(([n,v])=>`${n}: <b>$${(v.level||0).toLocaleString()}</b> ${v.dir?'('+v.dir+')':''} ${escapeHtml(v.vs_price||'')}`).join('<br>');
+  const wc=L.weekly_cloud?`Weekly cloud: <b>$${L.weekly_cloud.bottom.toLocaleString()} – $${L.weekly_cloud.top.toLocaleString()}</b><br>`:'';
+  const tl=(n,o)=>`${n}: ${flTrend(o&&o.trend)} ${o&&o.since?'since '+escapeHtml(o.since):''} ${o&&o.momentum?'· momentum <b>'+escapeHtml(o.momentum)+'</b>':''}`;
+  return `<tr class="fl-det"><td colspan="11">
+    <p style="margin:0 0 10px"><b>Fairlead summary:</b> ${escapeHtml(r.summary||'')}</p>
+    <p style="margin:0 0 12px"><b>Our read (from Fairlead's rules):</b> <span class="fl-b ${flStanceCls(r.stance)}">${escapeHtml(r.stance||'')}</span> ${escapeHtml(r.action||'')}</p>
+    <div class="fl-grid">
+      <div><h4>Trend by timeframe</h4>${tl('Long-term (6m+)',r.lt)}<br>${tl('Intermediate (2–4m)',r.it)}<br>${tl('Short-term (2–6w)',r.st)}${r.trend_meaning?'<br><i>'+escapeHtml(r.trend_meaning)+'</i>':''}</div>
+      <div><h4>Key levels</h4>${wc}${lv}<br>Nearest above: <b>${escapeHtml(r.nearest_above||'—')}</b><br>Nearest below: <b>${escapeHtml(r.nearest_below||'—')}</b>${r.range_pos_pct!=null?'<br>52-week range position: <b>'+r.range_pos_pct+'%</b>':''}${r.ma_cross?'<br>'+escapeHtml(r.ma_cross):''}</div>
+      <div><h4>Momentum</h4>MACD ${r.macd?`${r.macd.macd} · signal ${r.macd.signal} · hist ${r.macd.hist}`:'—'}<br><i>${escapeHtml(r.macd_meaning||'')}</i><br>Stochastics %K ${r.stoch_k??'—'} · %D ${r.stoch_d??'—'}<br><i>${escapeHtml(r.stoch_meaning||'')}</i></div>
+      <div><h4>Signal board</h4>Short-term momentum: <b>${escapeHtml(sb.st_momentum||'—')}</b><br>Overbought/oversold: ${escapeHtml(sb.ob_os||'—')}<br>Daily cloud: ${escapeHtml(sb.daily_cloud||'—')}<br>Weekly cloud: ${escapeHtml(sb.weekly_cloud||'—')}<br>Rel. strength: ${escapeHtml(sb.rel_strength||'—')}<br>Catalyst: ${escapeHtml(sb.catalyst||'—')}</div>
+      <div><h4>Slack Tide (daily) &amp; relative strength</h4>${escapeHtml(r.slack_tide||'—')}<br><i>${escapeHtml(r.rs_meaning||'')}</i></div>
+      <div><h4>Performance</h4>${Object.entries(perf).map(([k,v])=>`${escapeHtml(k)}: <b>${escapeHtml(v)}</b>`).join(' · ')}<br>Avg daily range: <b>${escapeHtml(r.avg_daily_range||'—')}</b></div>
+      ${r.holdings?`<div><h4>Your shares</h4>${escapeHtml(r.holdings)}</div>`:''}
+    </div></td></tr>`;
+}
+function flRender(){
+  const F=window._fl, d=F.run, all=d.records||[], rows=flRows();
+  $('#fl-meta').textContent = `Readings as of the ${d.as_of} close · saved ${String(d.created_at||'').slice(0,16).replace('T',' ')} UTC`;
+  const cnt = c => all.filter(r=>flStanceCls(r.stance)===c).length;
+  const val = c => all.filter(r=>flStanceCls(r.stance)===c).reduce((a,r)=>a+(r.value||0),0);
+  const card=(c,lab)=>`<div class="panel-card" style="cursor:pointer" onclick="flSet('stance','${F.stance===c?'all':c}')"><div class="muted">${lab}</div><div class="v"><span class="fl-b ${c}" style="font-size:18px">${cnt(c)}</span></div><div class="muted">${flMoney(val(c))}</div></div>`;
+  const chip=(k,v,lab)=>`<button class="fl-chip ${String(F[k])===String(v)?'active':''}" onclick="flSet('${k}','${v}')">${lab}</button>`;
+  const notes=d.notes||{};
+  const th=(k,lab,cls='')=>`<th class="sortable ${cls}" onclick="flSet('sort','${k}')">${lab}${F.sort===k?'<span class="arr">▼</span>':''}</th>`;
+  const body=rows.map(r=>`<tr class="fl-row" onclick="flToggle('${r.ticker}')">
+      <td><b>${escapeHtml(r.ticker)}</b> <span class="muted">${F.open.has(r.ticker)?'▾':'▸'}</span><div class="muted" style="font-size:11px">${escapeHtml(r.name||'')}</div></td>
+      <td class="fl-hide-sm">${r.group||'—'}</td>
+      <td class="num">${r.price!=null?'$'+r.price.toLocaleString():'—'}<div style="font-size:11px">${flPct(r.day_pct)}</div></td>
+      <td class="num fl-hide-sm">${flMoney(r.value)}</td>
+      <td class="num fl-hide-sm">${r.engine_score??'—'}</td>
+      <td>${flTrend(r.lt&&r.lt.trend)}</td><td>${flTrend(r.it&&r.it.trend)}<div class="muted" style="font-size:11px">${escapeHtml((r.it&&r.it.momentum)||'')}</div></td><td>${flTrend(r.st&&r.st.trend)}</td>
+      <td class="fl-hide-sm" style="font-size:12px">${escapeHtml(((r.signal_board||{}).weekly_cloud)||'—')}</td>
+      <td class="fl-hide-sm" style="font-size:12px">${escapeHtml(r.slack_tide||'—')}</td>
+      <td><span class="fl-b ${flStanceCls(r.stance)}">${escapeHtml(r.stance||'')}</span></td></tr>`
+      + (F.open.has(r.ticker)?flDetail(r):'')).join('');
+  const tot=rows.reduce((a,r)=>a+(r.value||0),0);
+  $('#fl-out').innerHTML = `
+    ${notes.headline?`<div class="panel-card" style="border-left:3px solid var(--acc)"><h3 style="margin-top:0">What Fairlead says for your holdings</h3>${notes.headline.map(x=>`<p style="margin:6px 0">${escapeHtml(x)}</p>`).join('')}</div>`:''}
+    <div class="fl-sum">${card('fl-pos','Positive')}${card('fl-hold','Hold / pullback')}${card('fl-cau','Caution')}${card('fl-neg','Negative')}${card('fl-neu','No reading')}</div>
+    <div class="pf-bar" style="flex-wrap:wrap;gap:10px">
+      <div class="fl-chips">${chip('group','all','All groups')}${chip('group','1',FL_GROUPS[1])}${chip('group','2',FL_GROUPS[2])}${chip('group','3',FL_GROUPS[3])}</div>
+      <div class="fl-chips">${chip('stance','all','Any stance')}${chip('stance','fl-pos','Positive')}${chip('stance','fl-hold','Hold')}${chip('stance','fl-cau','Caution')}${chip('stance','fl-neg','Negative')}</div>
+      <button class="ghost" onclick="window._fl.open=new Set(window._fl.open.size?[]:flRows().map(r=>r.ticker));flRender()">${F.open.size?'Collapse all':'Expand all'}</button>
+    </div>
+    <div class="panel-card" style="overflow-x:auto;padding:0">
+      <table class="fl-tbl"><thead><tr>${th('ticker','Ticker')}${th('group','Grp','fl-hide-sm')}${th('day','Price','num')}${th('value','Value','num fl-hide-sm')}${th('engine','Artik','num fl-hide-sm')}
+        <th>Long</th><th>Interm.</th><th>Short</th><th class="fl-hide-sm">Weekly cloud</th><th class="fl-hide-sm">Slack Tide</th>${th('stance','Stance')}</tr></thead>
+      <tbody>${body||'<tr><td colspan="11" class="muted">No holdings match these filters.</td></tr>'}</tbody>
+      <tfoot><tr><td>Total (${rows.length})</td><td class="fl-hide-sm"></td><td></td><td class="num fl-hide-sm">${flMoney(tot)}</td><td colspan="7"></td></tr></tfoot></table>
+    </div>
+    <p class="muted" style="font-size:12px">Click a row for the full Fairlead reading. "Stance" is our synthesis of Fairlead's readings using their own rules (longer timeframes carry the most weight); Fairlead's pages are educational and do not recommend trades. Value = shares × the Fairlead closing price. Source: Fairlead Technical Intelligence, prepared for the account holder — not for redistribution.</p>
+    ${d.guide_text?`<details class="panel-card"><summary style="cursor:pointer"><b>How to read Technical Intelligence</b> (Fairlead's guide)</summary><div class="fl-guide">${escapeHtml(d.guide_text)}</div></details>`:''}`;
 }
 function goResearch(){ setMainMode('research'); showTab('analyze','nav-research'); const s=$('#syms'); if(s) s.focus(); }
 
@@ -8090,7 +9207,7 @@ async function initMe(){
   const isAdmin = (window._me && window._me.role==='admin') || window._devOpen;
   window._isAdmin = isAdmin;
   window._copSnaps = null; copLoadPickers();   // the snapshot picker needs the role first
-  ['tab-users','tab-etrade','tab-schwab','tab-ibkr','tab-portfolio'].forEach(id=>{
+  ['tab-users','tab-etrade','tab-schwab','tab-ibkr','tab-portfolio','tab-strategy','tab-fairlead'].forEach(id=>{
     const el=$('#'+id); if(el) el.classList.toggle('hidden', !isAdmin);
   });
   // After the Schwab OAuth redirect, open the Schwab tab and clean the URL.

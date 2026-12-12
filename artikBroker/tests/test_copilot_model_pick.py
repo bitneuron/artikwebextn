@@ -55,9 +55,9 @@ def test_no_pick_means_no_chain_override():
 
 
 def test_a_pick_reorders_providers_but_keeps_the_other_one():
-    # 'structured' leads with Claude; picking Astra must put gpt first, claude behind.
-    order = [lbl for lbl, _ in models.providers("A", "O", "structured", pin="openai")]
-    assert order == ["gpt", "claude"]
+    # 'structured' leads with Astra; picking Claude must put claude first, gpt behind.
+    order = [lbl for lbl, _ in models.providers("A", "O", "structured", pin="anthropic")]
+    assert order == ["claude", "gpt"]
     order = [lbl for lbl, _ in models.providers("A", "O", "questions", pin="anthropic")]
     assert order == ["claude", "gpt"]
 
@@ -72,7 +72,7 @@ def test_a_pick_does_not_rewrite_the_task_policy():
     models.resolve_choice("fable")
     models.model_chain("astra")
     assert models.TASKS == before
-    assert models.task_provider("structured") == "anthropic"
+    assert models.task_provider("structured") == "openai"
 
 
 # ── which model actually answered ────────────────────────────────────────────
