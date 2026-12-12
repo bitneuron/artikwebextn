@@ -61,6 +61,7 @@ import stock_recs  # noqa: E402  (Stock Analysis Agent output: latest recs, hist
 import strategy_store  # noqa: E402  (Strategy page: imported sell plans, logged sales/cash, audit)
 import strategy_rules  # noqa: E402  (Strategy page: indicators, progress, deterministic sell/hold rules)
 import fairlead_store  # noqa: E402  (Fairlead Analysis page: saved Technical Intelligence readings)
+import strategy_transfer  # noqa: E402  (one-shot copy of Strategy/Fairlead rows into an empty DB)
 from agent_scheduler import get_scheduler, compute_next_run  # noqa: E402
 from fastapi import FastAPI, Query, UploadFile, File, Request, Form  # noqa: E402
 from fastapi.responses import FileResponse, JSONResponse, Response, HTMLResponse, RedirectResponse  # noqa: E402
@@ -6059,6 +6060,20 @@ async def api_fairlead_save(request: Request):
     except fairlead_store.FairleadError as e:
         return _st_err(e)
     return {"ok": True, "id": rid}
+
+
+@app.post("/api/strategy/restore")
+async def api_strategy_restore(request: Request):
+    """Admin-only, one-shot: load Strategy plans + Fairlead runs exported from another DB.
+    Refuses when this DB already has any plan or run, so it never overwrites or duplicates."""
+    uid, is_admin, actor = _st_ctx(request)
+    if not is_admin:
+        return JSONResponse({"error": "admin only"}, status_code=403)
+    try:
+        counts = strategy_transfer.restore_all(await _st_body(request), uid, actor)
+    except strategy_transfer.TransferError as e:
+        return _st_err(e, 409 if "not empty" in str(e) else 400)
+    return {"ok": True, "restored": counts}
 
 
 @app.get("/api/strategy/plans")

@@ -680,3 +680,39 @@ def test_report_kpis(store):
     assert store.get_report(pid, rid)["content"]["kpis"][0]["value"] == "$7,946"
     with pytest.raises(store.StrategyError, match="tone"):
         store.add_report(pid, {**_report(), "kpis": [{"label": "x", "value": "1", "tone": "loud"}]}, "t")
+
+
+# ── one-shot transfer (Mac DB → AWS DB) ──────────────────────────────────────
+def test_restore_copies_rows_exactly_and_refuses_a_non_empty_target(api, store, tmp_path, monkeypatch):
+    import fairlead_store
+    import strategy_transfer
+    client, who, _ = api
+    monkeypatch.setattr(fairlead_store, "DB_PATH", tmp_path / "users.db")
+    pid = store.import_plan(1, _seed(), "t")
+    item = store.bundle(pid)["items"][0]
+    store.add_sale(pid, {"item_id": item["id"], "shares": 4, "price": 100, "trade_date": "2029-05-02"}, "t")
+    store.set_item_status(pid, store.bundle(pid)["items"][1]["id"], "skipped", "t")
+    store.add_report(pid, {"title": "R1", "as_of": "2029-05-02", "sections": [{"title": "S", "text": "x"}]}, "t")
+    store.add_report(pid, {"title": "R2", "as_of": "2029-05-03", "sections": [{"title": "S", "text": "y"}]}, "t")
+    fairlead_store.save_run(1, "May 3, 2029", [{"ticker": "AAA", "stance": "Positive"}], "t")
+    dump = strategy_transfer.export_all()
+
+    who["u"] = USER
+    assert client.post("/api/strategy/restore", json=dump).status_code == 403
+    who["u"] = ADMIN
+    assert client.post("/api/strategy/restore", json=dump).status_code == 409     # source DB is not empty
+
+    monkeypatch.setattr(store, "DB_PATH", tmp_path / "aws.db")
+    monkeypatch.setattr(fairlead_store, "DB_PATH", tmp_path / "aws.db")
+    r = client.post("/api/strategy/restore", json=dump)
+    assert r.status_code == 200, r.text
+    assert r.json()["restored"]["strategy_sales"] == 1
+    new = strategy_transfer.export_all()
+    strip = lambda rows, *k: [{x: v for x, v in row.items() if x not in ("id",) + k} for row in rows]  # noqa: E731
+    for t in ("strategy_items", "strategy_keeps", "strategy_sales"):
+        assert strip(new[t], "plan_id", "item_id") == strip(dump[t], "plan_id", "item_id")
+    assert new["strategy_sales"][0]["item_id"] == new["strategy_items"][0]["id"]
+    r1, r2 = new["strategy_reports"]
+    assert r1["superseded_by"] == r2["id"] and r2["superseded_by"] is None
+    assert len(new["fairlead_runs"]) == 1
+    assert client.post("/api/strategy/restore", json=dump).status_code == 409     # never twice
